@@ -1,0 +1,253 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get ridersApp => 'Riders App';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get loginSubtitle => 'Enter your account details to continue';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get rememberMe => 'Remember me';
+
+  @override
+  String get phoneIsRequired => 'Phone number is required';
+
+  @override
+  String get invalidPhoneNumber => 'Invalid phone number';
+
+  @override
+  String get passwordIsRequired => 'Password is required';
+
+  @override
+  String greeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get deliveryRider => 'Delivery rider';
+
+  @override
+  String get delivered => 'Delivered';
+
+  @override
+  String get inDelivery => 'In delivery';
+
+  @override
+  String get notDelivered => 'Not delivered';
+
+  @override
+  String get cancelled => 'Cancelled';
+
+  @override
+  String get totalOrders => 'Total orders';
+
+  @override
+  String get allOrders => 'All orders';
+
+  @override
+  String get finishedOrders => 'Finished';
+
+  @override
+  String filterWithCount(String label, int count) {
+    return '$label ($count)';
+  }
+
+  @override
+  String get searchOrdersHint => 'Search by order number or customer name';
+
+  @override
+  String get noOrders => 'No orders';
+
+  @override
+  String get noActiveOrdersDescription =>
+      'The orders assigned to you will show here';
+
+  @override
+  String get noFinishedOrdersDescription =>
+      'The orders you finished will show here';
+
+  @override
+  String get noSearchResults => 'No orders match your search';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get orders => 'Orders';
+
+  @override
+  String get reports => 'Reports';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get comingSoonDescription => 'This page is under development';
+
+  @override
+  String get orderDetails => 'Order details';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get openAddressOnMap => 'Open address on the map';
+
+  @override
+  String itemsCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get orderValue => 'Order value';
+
+  @override
+  String get deliveryFee => 'Delivery fee';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String amountWithCurrency(String amount) {
+    return '$amount EGP';
+  }
+
+  @override
+  String distanceInKm(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String get notDeliveredReasonTitle => 'Reason for not delivering';
+
+  @override
+  String get chooseReason => 'Choose the reason';
+
+  @override
+  String get notDeliveredNoteHint => 'Write a detailed reason (optional)';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get deliveredSuccessfully => 'Delivered successfully';
+
+  @override
+  String get orderStatusUpdated => 'The order\'s status was updated';
+
+  @override
+  String get backToOrders => 'Back to orders';
+
+  @override
+  String get callCustomer => 'Call the customer';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get unknownError => 'Something went wrong, please try again';
+
+  @override
+  String get noInternetTitle => 'No internet connection';
+
+  @override
+  String get noInternetMessage =>
+      'Check your internet connection and try again';
+
+  @override
+  String get couldNotOpenLink => 'Couldn\'t open the link';
+
+  @override
+  String get routeToCustomer => 'Route to customer';
+
+  @override
+  String get locatingYou => 'Finding your location...';
+
+  @override
+  String get findingRoute => 'Finding the best route...';
+
+  @override
+  String get arrivedAtCustomer => 'You have arrived at the customer\'s address';
+
+  @override
+  String get routeNotFound =>
+      'Couldn\'t find a route to the customer\'s address';
+
+  @override
+  String durationInMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String durationInHoursAndMinutes(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String distanceInMeters(String distance) {
+    return '$distance m';
+  }
+
+  @override
+  String get showWholeRoute => 'Show the whole route';
+
+  @override
+  String get followMyLocation => 'Follow my location';
+
+  @override
+  String get openInGoogleMaps => 'Open in Google Maps';
+
+  @override
+  String get locationServiceDisabled =>
+      'Location is turned off, turn it on so dispatch can follow your deliveries';
+
+  @override
+  String get locationPermissionDenied =>
+      'Allow access to your location so dispatch can follow your deliveries';
+
+  @override
+  String get enableLocation => 'Turn on';
+
+  @override
+  String get allowLocationAccess => 'Allow';
+
+  @override
+  String get openSettings => 'Settings';
+
+  @override
+  String get locationSharingNotification =>
+      'Your location is shared with dispatch while you work';
+}

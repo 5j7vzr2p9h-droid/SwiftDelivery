@@ -1,0 +1,100 @@
+{
+  "@@locale": "en",
+  "ridersApp": "Riders App",
+  "login": "Login",
+  "loginSubtitle": "Enter your account details to continue",
+  "phoneNumber": "Phone number",
+  "password": "Password",
+  "rememberMe": "Remember me",
+  "phoneIsRequired": "Phone number is required",
+  "invalidPhoneNumber": "Invalid phone number",
+  "passwordIsRequired": "Password is required",
+  "greeting": "Hello, {name}",
+  "deliveryRider": "Delivery rider",
+  "delivered": "Delivered",
+  "inDelivery": "In delivery",
+  "notDelivered": "Not delivered",
+  "cancelled": "Cancelled",
+  "totalOrders": "Total orders",
+  "allOrders": "All orders",
+  "finishedOrders": "Finished",
+  "filterWithCount": "{label} ({count})",
+  "searchOrdersHint": "Search by order number or customer name",
+  "noOrders": "No orders",
+  "noActiveOrdersDescription": "The orders assigned to you will show here",
+  "noFinishedOrdersDescription": "The orders you finished will show here",
+  "noSearchResults": "No orders match your search",
+  "home": "Home",
+  "orders": "Orders",
+  "reports": "Reports",
+  "account": "Account",
+  "comingSoon": "Coming soon",
+  "comingSoonDescription": "This page is under development",
+  "orderDetails": "Order details",
+  "address": "Address",
+  "openAddressOnMap": "Open address on the map",
+  "itemsCount": "{count} items",
+  "orderValue": "Order value",
+  "deliveryFee": "Delivery fee",
+  "total": "Total",
+  "amountWithCurrency": "{amount} EGP",
+  "distanceInKm": "{distance} km",
+  "notDeliveredReasonTitle": "Reason for not delivering",
+  "chooseReason": "Choose the reason",
+  "notDeliveredNoteHint": "Write a detailed reason (optional)",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "close": "Close",
+  "deliveredSuccessfully": "Delivered successfully",
+  "orderStatusUpdated": "The order's status was updated",
+  "backToOrders": "Back to orders",
+  "callCustomer": "Call the customer",
+  "notifications": "Notifications",
+  "search": "Search",
+  "retry": "Retry",
+  "unknownError": "Something went wrong, please try again",
+  "noInternetTitle": "No internet connection",
+  "noInternetMessage": "Check your internet connection and try again",
+  "couldNotOpenLink": "Couldn't open the link",
+  "routeToCustomer": "Route to customer",
+  "locatingYou": "Finding your location...",
+  "findingRoute": "Finding the best route...",
+  "arrivedAtCustomer": "You have arrived at the customer's address",
+  "routeNotFound": "Couldn't find a route to the customer's address",
+  "durationInMinutes": "{minutes} min",
+  "@durationInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "durationInHoursAndMinutes": "{hours} h {minutes} min",
+  "@durationInHoursAndMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceInMeters": "{distance} m",
+  "@distanceInMeters": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "showWholeRoute": "Show the whole route",
+  "followMyLocation": "Follow my location",
+  "openInGoogleMaps": "Open in Google Maps",
+  "locationServiceDisabled": "Location is turned off, turn it on so dispatch can follow your deliveries",
+  "locationPermissionDenied": "Allow access to your location so dispatch can follow your deliveries",
+  "enableLocation": "Turn on",
+  "allowLocationAccess": "Allow",
+  "openSettings": "Settings",
+  "locationSharingNotification": "Your location is shared with dispatch while you work"
+}

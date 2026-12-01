@@ -1,0 +1,138 @@
+{
+  "@@locale": "ar",
+  "ridersApp": "تطبيق الطيارين",
+  "login": "تسجيل الدخول",
+  "loginSubtitle": "ادخل بيانات حسابك للمتابعة",
+  "phoneNumber": "رقم الموبايل",
+  "password": "كلمة المرور",
+  "rememberMe": "تذكرني",
+  "phoneIsRequired": "رقم الموبايل مطلوب",
+  "invalidPhoneNumber": "رقم الموبايل غير صحيح",
+  "passwordIsRequired": "كلمة المرور مطلوبة",
+  "greeting": "مرحباً، {name}",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryRider": "طيار توصيل",
+  "delivered": "تم التسليم",
+  "inDelivery": "قيد التوصيل",
+  "notDelivered": "لم يتم التسليم",
+  "cancelled": "ملغي",
+  "totalOrders": "إجمالي الطلبات",
+  "allOrders": "كل الطلبات",
+  "finishedOrders": "المنتهية",
+  "filterWithCount": "{label} ({count})",
+  "@filterWithCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchOrdersHint": "ابحث برقم الطلب أو اسم العميل",
+  "noOrders": "لا توجد طلبات",
+  "noActiveOrdersDescription": "ستظهر هنا الطلبات المسندة إليك للتوصيل",
+  "noFinishedOrdersDescription": "ستظهر هنا الطلبات التي أنهيتها",
+  "noSearchResults": "لا توجد نتائج مطابقة لبحثك",
+  "home": "الرئيسية",
+  "orders": "الطلبات",
+  "reports": "التقارير",
+  "account": "الحساب",
+  "comingSoon": "قريباً",
+  "comingSoonDescription": "هذه الصفحة قيد التطوير",
+  "orderDetails": "تفاصيل الطلب",
+  "address": "العنوان",
+  "openAddressOnMap": "فتح العنوان على الخريطة",
+  "itemsCount": "{count} صنف",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orderValue": "قيمة الطلب",
+  "deliveryFee": "رسوم التوصيل",
+  "total": "الإجمالي",
+  "amountWithCurrency": "{amount} ج.م",
+  "@amountWithCurrency": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceInKm": "{distance} كم",
+  "@distanceInKm": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "notDeliveredReasonTitle": "سبب عدم التسليم",
+  "chooseReason": "اختر السبب",
+  "notDeliveredNoteHint": "اكتب سببًا تفصيليًا (اختياري)",
+  "confirm": "تأكيد",
+  "cancel": "إلغاء",
+  "close": "إغلاق",
+  "deliveredSuccessfully": "تم التسليم بنجاح",
+  "orderStatusUpdated": "تم تحديث حالة الطلب",
+  "backToOrders": "العودة إلى الطلبات",
+  "callCustomer": "اتصال بالعميل",
+  "notifications": "الإشعارات",
+  "search": "بحث",
+  "retry": "إعادة المحاولة",
+  "unknownError": "حدث خطأ غير متوقع، حاول مرة أخرى",
+  "noInternetTitle": "لا يوجد اتصال بالإنترنت",
+  "noInternetMessage": "تحقق من اتصالك بالإنترنت وحاول مرة أخرى",
+  "couldNotOpenLink": "تعذر فتح الرابط",
+  "routeToCustomer": "الطريق إلى العميل",
+  "locatingYou": "جاري تحديد موقعك...",
+  "findingRoute": "جاري البحث عن أفضل طريق...",
+  "arrivedAtCustomer": "وصلت إلى عنوان العميل",
+  "routeNotFound": "تعذر إيجاد طريق إلى عنوان العميل",
+  "durationInMinutes": "{minutes} د",
+  "@durationInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "durationInHoursAndMinutes": "{hours} س {minutes} د",
+  "@durationInHoursAndMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "distanceInMeters": "{distance} م",
+  "@distanceInMeters": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "showWholeRoute": "عرض الطريق كاملًا",
+  "followMyLocation": "تتبع موقعي",
+  "openInGoogleMaps": "فتح في خرائط جوجل",
+  "locationServiceDisabled": "خدمة الموقع متوقفة، فعّلها لتتمكن الإدارة من متابعة توصيلاتك",
+  "locationPermissionDenied": "اسمح للتطبيق بالوصول إلى موقعك لتتمكن الإدارة من متابعة توصيلاتك",
+  "enableLocation": "تفعيل الموقع",
+  "allowLocationAccess": "السماح",
+  "openSettings": "الإعدادات",
+  "locationSharingNotification": "تتم مشاركة موقعك مع الإدارة أثناء العمل"
+}

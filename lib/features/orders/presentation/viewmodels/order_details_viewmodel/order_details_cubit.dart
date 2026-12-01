@@ -1,0 +1,35 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../core/enums/order_status.dart';
+import '../../../../../core/errors/failures.dart';
+import '../../../domain/entities/order_details_entity.dart';
+import '../../../domain/usecases/get_order_details_usecase.dart';
+import 'order_details_state.dart';
+
+final class OrderDetailsCubit extends Cubit<OrderDetailsState>{
+  final GetOrderDetailsUsecase _getOrderDetailsUsecase;
+  final int _orderId;
+
+  OrderDetailsCubit(this._getOrderDetailsUsecase, {required this._orderId})
+    : super(const OrderDetailsInitialState());
+
+  /// Loads the order, also the retry after a failure.
+  Future<void> init() async{
+    emit(const OrderDetailsLoadingState());
+    final Either<Failure, OrderDetailsEntity> result = await _getOrderDetailsUsecase(_orderId);
+
+    if(isClosed) return;
+
+    result.fold<void>(
+      (Failure failure) => emit(OrderDetailsGetFailureState(failure)),
+      (OrderDetailsEntity order) => emit(OrderDetailsGetSuccessState(order))
+    );
+  }
+
+  /// Shows the [status] the order was just moved to, without re-fetching it.
+  void onStatusChanged(OrderStatus status){
+    if(state case OrderDetailsGetSuccessState(:final OrderDetailsEntity order))
+      emit(OrderDetailsGetSuccessState(order.copyWith(status: status)));
+  }
+}
