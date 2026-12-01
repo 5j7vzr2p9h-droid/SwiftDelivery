@@ -19,7 +19,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginSubtitle => 'ادخل بيانات حسابك للمتابعة';
 
   @override
-  String get phoneNumber => 'رقم الموبايل';
+  String get phoneNumber => 'اسم المستخدم';
 
   @override
   String get password => 'كلمة المرور';
@@ -28,7 +28,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rememberMe => 'تذكرني';
 
   @override
-  String get phoneIsRequired => 'رقم الموبايل مطلوب';
+  String get phoneIsRequired => 'اسم المستخدم مطلوب';
 
   @override
   String get invalidPhoneNumber => 'رقم الموبايل غير صحيح';

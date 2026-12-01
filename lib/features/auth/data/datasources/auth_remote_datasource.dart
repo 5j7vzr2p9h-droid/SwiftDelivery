@@ -24,7 +24,7 @@ final class const AuthRemoteDatasourceImpl(final Dio _dio) implements AuthRemote
     final Response response = await _dio.post(
       ApiEndpoints.login,
       data: <String, String>{
-        "phone": phone,
+        "username": phone,
         "password": password
       }
     );

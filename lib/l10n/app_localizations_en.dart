@@ -19,7 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginSubtitle => 'Enter your account details to continue';
 
   @override
-  String get phoneNumber => 'Phone number';
+  String get phoneNumber => 'Username';
 
   @override
   String get password => 'Password';
@@ -28,7 +28,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rememberMe => 'Remember me';
 
   @override
-  String get phoneIsRequired => 'Phone number is required';
+  String get phoneIsRequired => 'Username is required';
 
   @override
   String get invalidPhoneNumber => 'Invalid phone number';

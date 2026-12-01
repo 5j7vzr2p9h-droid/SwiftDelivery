@@ -56,6 +56,12 @@ final class FakeOrdersRemoteDatasource implements OrdersRemoteDatasource{
   }
 
   @override
+  Future<Unit> markAsPickedUp(int id) async => unit;
+
+  @override
+  Future<Unit> markAsOnTheWay(int id) async => unit;
+
+  @override
   Future<Unit> markAsDelivered(int id) async{
     await simulateLatency();
     _finish(id, .delivered);

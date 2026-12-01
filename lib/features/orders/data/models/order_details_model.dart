@@ -21,10 +21,14 @@ final class const OrderDetailsModel({
     status: OrderStatus.fromJson(json["status"]),
     customerName: json["customerName"] ?? '',
     customerPhone: json["customerPhone"] ?? '',
-    address: DeliveryAddressModel.fromJson(json["address"]),
-    items: ((json["items"] as List?) ?? const <dynamic>[])
+    address: DeliveryAddressModel.fromJson(<String, dynamic>{
+      "description": json["address"] is String ? json["address"] : json["address"]?["description"],
+      "latitude": json["latitude"] ?? json["address"]?["latitude"],
+      "longitude": json["longitude"] ?? json["address"]?["longitude"]
+    }),
+    items: (((json["lines"] ?? json["items"]) as List?) ?? const <dynamic>[])
       .map<OrderItemEntity>(OrderItemModel.fromJson).toList(),
-    subtotal: _toDouble(json["subtotal"]),
+    subtotal: _toDouble(json["subtotal"] ?? json["Subtotal"]),
     deliveryFee: _toDouble(json["deliveryFee"]),
     total: _toDouble(json["total"])
   );

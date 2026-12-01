@@ -8,8 +8,8 @@ final class const OrdersStatisticsModel({
 
   factory OrdersStatisticsModel.fromJson(dynamic json)
   => OrdersStatisticsModel(
-    deliveredCount: json["deliveredCount"] ?? 0,
-    inDeliveryCount: json["inDeliveryCount"] ?? 0,
-    totalCount: json["totalCount"] ?? 0
+    deliveredCount: json["deliveredCount"] ?? json["delivered"] ?? 0,
+    inDeliveryCount: json["inDeliveryCount"] ?? json["active"] ?? 0,
+    totalCount: json["totalCount"] ?? ((json["delivered"] ?? 0) + (json["active"] ?? 0) + (json["notDelivered"] ?? 0))
   );
 }

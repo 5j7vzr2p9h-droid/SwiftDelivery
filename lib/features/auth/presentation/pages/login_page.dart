@@ -100,9 +100,9 @@ final class _LoginPageState extends State<LoginPage> {
                             enabled: state is! LoginLoadingState,
                             textController: _phoneController,
                             hint: context.l10n.phoneNumber,
-                            icon: Icons.phone_rounded,
-                            keyboardType: .phone,
-                            validator: Validators.getPhoneNumberValidator(context)
+                            icon: Icons.person_rounded,
+                            keyboardType: TextInputType.text,
+                            validator: (String? v) => (v == null || v.trim().isEmpty) ? context.l10n.phoneIsRequired : null
                           ),
                           const SizedBox(height: 16.0),
                           PasswordField(

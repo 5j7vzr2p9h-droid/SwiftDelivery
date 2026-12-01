@@ -11,7 +11,7 @@ final class const PaginatedListModel<T>({
   => PaginatedListModel<T>(
     pageIndex: json["pageIndex"],
     pageSize: json["pageSize"],
-    count: json["count"],
-    items: (json["data"] as List).map<T>(fromJsonT).toList()
+    count: json["total"] ?? json["count"],
+    items: ((json["items"] ?? json["data"]) as List).map<T>(fromJsonT).toList()
   );
 }
