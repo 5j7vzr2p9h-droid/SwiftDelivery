@@ -52,9 +52,12 @@ workflows:
 
       - name: Build ipa
         # The version name comes from pubspec.yaml, the build number is one past the latest on TestFlight,
-        # so builds never clash without editing pubspec for every upload.
+        # so builds never clash without editing pubspec for every upload. Fails when the API key can't see the
+        # app (a key from another team), instead of guessing a build number that TestFlight would reject.
         script: |
-          LATEST_BUILD=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          set -e
+          LATEST_BUILD=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID")
+          echo "Latest TestFlight build: $LATEST_BUILD"
           flutter build ipa --release \
             --build-number=$((LATEST_BUILD + 1)) \
             --dart-define-from-file=.env \
