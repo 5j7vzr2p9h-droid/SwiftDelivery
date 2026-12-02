@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/enums/order_status.dart';
 import '../../../../../core/errors/failures.dart';
 import '../../../domain/entities/order_details_entity.dart';
+import '../../../domain/entities/order_entity.dart';
 import '../../../domain/usecases/get_order_details_usecase.dart';
 import 'order_details_state.dart';
 
@@ -31,5 +32,11 @@ final class OrderDetailsCubit extends Cubit<OrderDetailsState>{
   void onStatusChanged(OrderStatus status){
     if(state case OrderDetailsGetSuccessState(:final OrderDetailsEntity order))
       emit(OrderDetailsGetSuccessState(order.copyWith(status: status)));
+  }
+
+  /// Shows the [order] as the backend answered after it was moved along, without re-fetching it.
+  void onOrderUpdated(OrderEntity updatedOrder){
+    if(state case OrderDetailsGetSuccessState(:final OrderDetailsEntity order))
+      emit(OrderDetailsGetSuccessState(order.withOrder(updatedOrder)));
   }
 }

@@ -3,11 +3,8 @@
   "ridersApp": "تطبيق الطيارين",
   "login": "تسجيل الدخول",
   "loginSubtitle": "ادخل بيانات حسابك للمتابعة",
-  "phoneNumber": "رقم الموبايل",
   "password": "كلمة المرور",
   "rememberMe": "تذكرني",
-  "phoneIsRequired": "رقم الموبايل مطلوب",
-  "invalidPhoneNumber": "رقم الموبايل غير صحيح",
   "passwordIsRequired": "كلمة المرور مطلوبة",
   "greeting": "مرحباً، {name}",
   "@greeting": {
@@ -134,5 +131,26 @@
   "enableLocation": "تفعيل الموقع",
   "allowLocationAccess": "السماح",
   "openSettings": "الإعدادات",
-  "locationSharingNotification": "تتم مشاركة موقعك مع الإدارة أثناء العمل"
+  "locationSharingNotification": "تتم مشاركة موقعك مع الإدارة أثناء العمل",
+  "username": "اسم المستخدم",
+  "usernameIsRequired": "اسم المستخدم مطلوب",
+  "assigned": "بانتظار الاستلام",
+  "pickedUp": "تم الاستلام",
+  "onTheWay": "في الطريق",
+  "markAsPickedUp": "استلمت الطلب",
+  "markAsOnTheWay": "بدء التوصيل",
+  "discount": "الخصم",
+  "tax": "الضريبة",
+  "serviceFee": "الخدمة",
+  "amountToCollect": "المطلوب تحصيله",
+  "collectedAmount": "تم تحصيل {amount}",
+  "@collectedAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "customerNote": "ملاحظة العميل",
+  "notDeliveredRequiredNoteHint": "اكتب سببًا تفصيليًا (مطلوب)"
 }

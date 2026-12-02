@@ -35,7 +35,7 @@ final class const OrdersFilterBar({
                   spacing: 8.0,
                   children: <Widget>[
                     _FilterChip(
-                      label: _label(context, context.l10n.allOrders, statistics?.inDeliveryCount),
+                      label: _label(context, context.l10n.allOrders, statistics?.activeCount),
                       isSelected: selectedFilter == OrdersFilter.active,
                       onTap: () => _filterController.value = OrdersFilter.active
                     ),

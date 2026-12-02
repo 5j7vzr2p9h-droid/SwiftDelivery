@@ -3,7 +3,7 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/entities/geo_point_entity.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/network/request_guard.dart';
-import '../../../orders/domain/entities/order_details_entity.dart';
+import '../../../orders/domain/entities/delivery_address_entity.dart';
 import '../../domain/entities/route_entity.dart';
 import '../../domain/repositories/directions_repository.dart';
 import '../datasources/directions_remote_datasource.dart';

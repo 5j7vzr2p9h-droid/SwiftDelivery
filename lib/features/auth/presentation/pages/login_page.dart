@@ -26,13 +26,13 @@ final class _LoginPageState extends State<LoginPage> {
   static const double _formHorizontalPadding = 40.0;
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _phoneController = TextEditingController(),
+  final TextEditingController _usernameController = TextEditingController(),
     _passwordController = TextEditingController();
   final ValueNotifier<bool> _rememberMe = ValueNotifier<bool>(true);
 
   @override
   void dispose(){
-    _phoneController.dispose();
+    _usernameController.dispose();
     _passwordController.dispose();
     _rememberMe.dispose();
     super.dispose();
@@ -41,7 +41,7 @@ final class _LoginPageState extends State<LoginPage> {
   void _login(){
     if(_formKey.currentState!.validate())
       context.read<LoginCubit>().login(
-        phone: _phoneController.text.trim(),
+        username: _usernameController.text.trim(),
         password: _passwordController.text,
         rememberMe: _rememberMe.value
       );
@@ -98,11 +98,10 @@ final class _LoginPageState extends State<LoginPage> {
                           const SizedBox(height: 28.0),
                           AuthTextField(
                             enabled: state is! LoginLoadingState,
-                            textController: _phoneController,
-                            hint: context.l10n.phoneNumber,
-                            icon: Icons.phone_rounded,
-                            keyboardType: .phone,
-                            validator: Validators.getPhoneNumberValidator(context)
+                            textController: _usernameController,
+                            hint: context.l10n.username,
+                            icon: Icons.person_rounded,
+                            validator: Validators.getUsernameValidator(context)
                           ),
                           const SizedBox(height: 16.0),
                           PasswordField(

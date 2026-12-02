@@ -11,13 +11,13 @@ final class LoginCubit extends Cubit<LoginState>{
   LoginCubit(this._loginUsecase): super(const LoginInitialState());
 
   Future<void> login({
-    required String phone,
+    required String username,
     required String password,
     required bool rememberMe
   }) async{
     emit(const LoginLoadingState());
     final Either<Failure, Unit> result = await _loginUsecase(
-      phone: phone,
+      username: username,
       password: password,
       rememberMe: rememberMe
     );

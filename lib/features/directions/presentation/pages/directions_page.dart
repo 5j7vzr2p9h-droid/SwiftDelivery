@@ -14,7 +14,7 @@ import '../../../../core/utils/text_styles.dart';
 import '../../../../core/widgets/failure_place_holder.dart';
 import '../../../../core/widgets/location_access_placeholder.dart';
 import '../../../../di.dart';
-import '../../../orders/domain/entities/order_details_entity.dart';
+import '../../../orders/domain/entities/delivery_address_entity.dart';
 import '../viewmodels/directions_viewmodel/directions_cubit.dart';
 import '../viewmodels/directions_viewmodel/directions_state.dart';
 import '../widgets/directions_map.dart';

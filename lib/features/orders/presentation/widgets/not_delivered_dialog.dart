@@ -85,17 +85,23 @@ final class _NotDeliveredDialogState extends State<NotDeliveredDialog> {
               const SizedBox(height: 20.0),
               _ReasonDropdown(_selectedReason, enabled: !state.isLoading),
               const SizedBox(height: 12.0),
-              TextField(
-                controller: _noteController,
-                enabled: !state.isLoading,
-                minLines: 3,
-                maxLines: 5,
-                style: TextStyles.font14Weight400,
-                decoration: InputDecoration(
-                  hintText: context.l10n.notDeliveredNoteHint,
-                  prefixIcon: const Padding(
-                    padding: EdgeInsetsDirectional.only(bottom: 48.0),
-                    child: Icon(Icons.edit_outlined, size: 20.0)
+              ValueListenableBuilder<NotDeliveredReasonEntity?>(
+                valueListenable: _selectedReason,
+                builder: (BuildContext context, NotDeliveredReasonEntity? reason, Widget? _)
+                => TextField(
+                  controller: _noteController,
+                  enabled: !state.isLoading,
+                  minLines: 3,
+                  maxLines: 5,
+                  style: TextStyles.font14Weight400,
+                  decoration: InputDecoration(
+                    hintText: reason?.isNoteRequired ?? false
+                      ? context.l10n.notDeliveredRequiredNoteHint
+                      : context.l10n.notDeliveredNoteHint,
+                    prefixIcon: const Padding(
+                      padding: EdgeInsetsDirectional.only(bottom: 48.0),
+                      child: Icon(Icons.edit_outlined, size: 20.0)
+                    )
                   )
                 )
               ),
@@ -108,16 +114,20 @@ final class _NotDeliveredDialogState extends State<NotDeliveredDialog> {
                 )
               ),
               const SizedBox(height: 20.0),
-              ValueListenableBuilder<NotDeliveredReasonEntity?>(
-                valueListenable: _selectedReason,
-                builder: (BuildContext context, NotDeliveredReasonEntity? reason, Widget? _)
+              ListenableBuilder(
+                // The note is listened to as well, for the reasons that require one.
+                listenable: Listenable.merge(<Listenable>[_selectedReason, _noteController]),
+                builder: (BuildContext context, Widget? _)
                 => ElevatedButton(
-                  onPressed: reason == null || state.isLoading
-                    ? null
-                    : () => context.read<OrderDeliveryCubit>().markAsNotDelivered(
-                      reasonId: reason.id,
-                      note: _noteController.text
-                    ),
+                  onPressed: switch(_selectedReason.value){
+                    final NotDeliveredReasonEntity reason when !state.isLoading
+                      && (!reason.isNoteRequired || _noteController.text.trim().isNotEmpty)
+                      => () => context.read<OrderDeliveryCubit>().markAsNotDelivered(
+                        reasonId: reason.id,
+                        note: _noteController.text
+                      ),
+                    _ => null
+                  },
                   child: state is MarkAsNotDeliveredLoadingState
                     ? const SizedBox.square(
                       dimension: 24.0,

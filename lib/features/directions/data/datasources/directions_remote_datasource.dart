@@ -6,7 +6,7 @@ import '../../../../core/errors/error_codes.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../../../../core/utils/api_error_handler.dart';
 import '../../../../core/utils/app_locales.dart';
-import '../../../orders/domain/entities/order_details_entity.dart';
+import '../../../orders/domain/entities/delivery_address_entity.dart';
 import '../models/route_model.dart';
 
 abstract interface class DirectionsRemoteDatasource {

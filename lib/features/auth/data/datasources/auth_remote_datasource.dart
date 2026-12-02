@@ -7,7 +7,7 @@ import '../../../../core/utils/api_error_handler.dart';
 abstract interface class AuthRemoteDatasource{
   /// Returns the rider's access token, already attached to the next requests.
   Future<String> login({
-    required String phone,
+    required String username,
     required String password
   });
   /// Best effort, the session is ended locally whatever the server answers.
@@ -18,13 +18,13 @@ final class const AuthRemoteDatasourceImpl(final Dio _dio) implements AuthRemote
 
   @override
   Future<String> login({
-    required String phone,
+    required String username,
     required String password
   }) => ApiErrorHandler.guard<String>(() async{
     final Response response = await _dio.post(
       ApiEndpoints.login,
       data: <String, String>{
-        "phone": phone,
+        "username": username,
         "password": password
       }
     );

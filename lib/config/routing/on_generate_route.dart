@@ -6,7 +6,7 @@ import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/viewmodels/login_viewmodel/login_cubit.dart';
 import '../../features/directions/presentation/pages/directions_page.dart';
 import '../../features/directions/presentation/viewmodels/directions_viewmodel/directions_cubit.dart';
-import '../../features/orders/domain/entities/order_details_entity.dart';
+import '../../features/orders/domain/entities/delivery_address_entity.dart';
 import '../../features/orders/presentation/pages/order_details_page.dart';
 import '../../features/orders/presentation/viewmodels/order_delivery_viewmodel/order_delivery_cubit.dart';
 import '../../features/orders/presentation/viewmodels/order_details_viewmodel/order_details_cubit.dart';

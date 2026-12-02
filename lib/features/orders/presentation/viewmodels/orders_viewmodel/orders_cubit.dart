@@ -9,7 +9,8 @@ import '../../../domain/usecases/get_orders_usecase.dart';
 import 'orders_state.dart';
 
 final class OrdersCubit extends Cubit<OrdersState>{
-  static const int _firstPageIndex = 0, _pageSize = 20;
+  // The backend counts its pages from 1.
+  static const int _firstPageIndex = 1, _pageSize = 20;
 
   final GetOrdersUsecase _getOrdersUsecase;
 

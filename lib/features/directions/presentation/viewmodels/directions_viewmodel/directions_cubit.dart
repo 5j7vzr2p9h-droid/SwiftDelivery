@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/entities/geo_point_entity.dart';
 import '../../../../../core/errors/failures.dart';
 import '../../../../../core/utils/geo_math.dart';
-import '../../../../orders/domain/entities/order_details_entity.dart';
+import '../../../../orders/domain/entities/delivery_address_entity.dart';
 import '../../../domain/entities/route_entity.dart';
 import '../../../domain/usecases/get_route_usecase.dart';
 import 'directions_state.dart';

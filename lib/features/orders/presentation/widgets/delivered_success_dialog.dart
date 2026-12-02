@@ -3,16 +3,26 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../../config/theming/app_colors.dart';
+import '../../../../core/extensions/amount_formatter.dart';
 import '../../../../core/extensions/context_l10n.dart';
 import '../../../../core/utils/text_styles.dart';
 
-final class const DeliveredSuccessDialog._(final String _orderNumber) extends StatelessWidget {
+final class const DeliveredSuccessDialog._(
+  final String _orderNumber,
+  {
+    /// The cash the rider took, 0 when the order was paid already.
+    required final double _collectedAmount
+  }
+) extends StatelessWidget {
 
   /// Completes with true when the rider chose to go back to the orders.
-  static Future<bool> show(BuildContext context, {required String orderNumber})
+  static Future<bool> show(
+    BuildContext context,
+    {required String orderNumber, required double collectedAmount}
+  )
   => showDialog<bool>(
     context: context,
-    builder: (BuildContext _) => DeliveredSuccessDialog._(orderNumber)
+    builder: (BuildContext _) => DeliveredSuccessDialog._(orderNumber, collectedAmount: collectedAmount)
   ).then<bool>((bool? isBackToOrders) => isBackToOrders ?? false);
 
   @override
@@ -52,6 +62,14 @@ final class const DeliveredSuccessDialog._(final String _orderNumber) extends St
             textAlign: .center,
             style: TextStyles.font18Weight700
           ),
+          if(_collectedAmount > 0) ...<Widget>[
+            const SizedBox(height: 8.0),
+            Text(
+              context.l10n.collectedAmount(context.l10n.amountWithCurrency(_collectedAmount.formatted)),
+              textAlign: .center,
+              style: TextStyles.font16Weight700.copyWith(color: AppColors.of(context).success)
+            )
+          ],
           const SizedBox(height: 20.0),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),

@@ -10,7 +10,9 @@ import '../../../../core/extensions/failure_message.dart';
 import '../../../../core/utils/snack_bar_message.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../../../core/widgets/failure_place_holder.dart';
+import '../../domain/entities/delivery_result_entity.dart';
 import '../../domain/entities/order_details_entity.dart';
+import '../../domain/entities/order_entity.dart';
 import '../viewmodels/order_delivery_viewmodel/order_delivery_cubit.dart';
 import '../viewmodels/order_delivery_viewmodel/order_delivery_state.dart';
 import '../viewmodels/order_details_viewmodel/order_details_cubit.dart';
@@ -27,21 +29,28 @@ final class const OrderDetailsPage({super.key}) extends StatelessWidget {
 
   void _onDeliveryStateChanged(BuildContext context, OrderDeliveryState state) async{
     switch(state){
-      case MarkAsDeliveredSuccessState():
+      case MoveOrderSuccessState(:final OrderEntity order):
+        context.read<OrderDetailsCubit>().onOrderUpdated(order);
+        SnackBarMessage.showSuccessMessage(context, context.l10n.orderStatusUpdated);
+      case MarkAsDeliveredSuccessState(:final DeliveryResultEntity result):
         final OrderDetailsCubit orderDetailsCubit = context.read<OrderDetailsCubit>()
           ..onStatusChanged(.delivered);
         if(orderDetailsCubit.state case OrderDetailsGetSuccessState(:final OrderDetailsEntity order)){
-          final bool isBackToOrders = await DeliveredSuccessDialog.show(context, orderNumber: order.number);
+          final bool isBackToOrders = await DeliveredSuccessDialog.show(
+            context,
+            orderNumber: order.number,
+            collectedAmount: result.collectedAmount
+          );
           if(isBackToOrders && context.mounted)
             Navigator.pop(context);
         }
-      case MarkAsDeliveredFailureState(:final Failure failure):
+      case MoveOrderFailureState(:final Failure failure) || MarkAsDeliveredFailureState(:final Failure failure):
         SnackBarMessage.showErrorMessage(context, failure.mapFailureToMessage(context));
-      case MarkAsNotDeliveredSuccessState():
-        context.read<OrderDetailsCubit>().onStatusChanged(.notDelivered);
+      case MarkAsNotDeliveredSuccessState(:final OrderEntity order):
+        context.read<OrderDetailsCubit>().onOrderUpdated(order);
         SnackBarMessage.showSuccessMessage(context, context.l10n.orderStatusUpdated);
       // The not delivered dialog shows its own failures.
-      case OrderDeliveryInitialState() || MarkAsDeliveredLoadingState()
+      case OrderDeliveryInitialState() || MoveOrderLoadingState() || MarkAsDeliveredLoadingState()
         || MarkAsNotDeliveredLoadingState() || MarkAsNotDeliveredFailureState():
         break;
     }
@@ -95,9 +104,8 @@ final class const OrderDetailsPage({super.key}) extends StatelessWidget {
         },
         bottomNavigationBar: switch(state){
           OrderDetailsGetSuccessState(:final OrderDetailsEntity order)
-            when OrderDeliveryBottomBar.isShownFor(order.status) => OrderDeliveryBottomBar(
-              order.status!,
-              onMarkAsDelivered: context.read<OrderDeliveryCubit>().markAsDelivered,
+            when OrderDeliveryBottomBar.isShownFor(order) => OrderDeliveryBottomBar(
+              order,
               onMarkAsNotDelivered: () => NotDeliveredDialog.show(context)
             ),
           _ => null

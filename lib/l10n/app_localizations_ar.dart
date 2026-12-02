@@ -19,19 +19,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginSubtitle => 'ادخل بيانات حسابك للمتابعة';
 
   @override
-  String get phoneNumber => 'رقم الموبايل';
-
-  @override
   String get password => 'كلمة المرور';
 
   @override
   String get rememberMe => 'تذكرني';
-
-  @override
-  String get phoneIsRequired => 'رقم الموبايل مطلوب';
-
-  @override
-  String get invalidPhoneNumber => 'رقم الموبايل غير صحيح';
 
   @override
   String get passwordIsRequired => 'كلمة المرور مطلوبة';
@@ -247,4 +238,48 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get locationSharingNotification =>
       'تتم مشاركة موقعك مع الإدارة أثناء العمل';
+
+  @override
+  String get username => 'اسم المستخدم';
+
+  @override
+  String get usernameIsRequired => 'اسم المستخدم مطلوب';
+
+  @override
+  String get assigned => 'بانتظار الاستلام';
+
+  @override
+  String get pickedUp => 'تم الاستلام';
+
+  @override
+  String get onTheWay => 'في الطريق';
+
+  @override
+  String get markAsPickedUp => 'استلمت الطلب';
+
+  @override
+  String get markAsOnTheWay => 'بدء التوصيل';
+
+  @override
+  String get discount => 'الخصم';
+
+  @override
+  String get tax => 'الضريبة';
+
+  @override
+  String get serviceFee => 'الخدمة';
+
+  @override
+  String get amountToCollect => 'المطلوب تحصيله';
+
+  @override
+  String collectedAmount(String amount) {
+    return 'تم تحصيل $amount';
+  }
+
+  @override
+  String get customerNote => 'ملاحظة العميل';
+
+  @override
+  String get notDeliveredRequiredNoteHint => 'اكتب سببًا تفصيليًا (مطلوب)';
 }

@@ -1,43 +1,70 @@
 import '../../../../core/enums/order_status.dart';
+import 'order_entity.dart';
 
 class const OrderDetailsEntity({
-  required final int id,
-  required final String number,
-  /// Null when the backend sends a status the app doesn't know.
-  required final OrderStatus? status,
-  required final String customerName,
-  required final String customerPhone,
-  required final DeliveryAddressEntity address,
+  required super.id,
+  required super.number,
+  required super.status,
+  required super.customerName,
+  required super.customerPhone,
+  required super.address,
+  required super.total,
+  required super.amountDue,
+  required super.deliveryFee,
+  required super.canDeliver,
+  required super.stateHint,
+  required super.note,
   required final List<OrderItemEntity> items,
-  /// The items' price, before the [deliveryFee].
+  /// The items' price, before the [discount], [tax], [serviceFee] and [deliveryFee].
   required final double subtotal,
-  required final double deliveryFee,
-  required final double total
-}){
+  required final double discount,
+  required final double tax,
+  required final double serviceFee
+}) extends OrderEntity{
+
+  /// The same details, with what the backend answered after the order was moved along (e.g. its new status).
+  OrderDetailsEntity withOrder(OrderEntity order)
+  => OrderDetailsEntity(
+    id: order.id,
+    number: order.number,
+    status: order.status,
+    customerName: order.customerName,
+    customerPhone: order.customerPhone,
+    address: order.address,
+    total: order.total,
+    amountDue: order.amountDue,
+    deliveryFee: order.deliveryFee,
+    canDeliver: order.canDeliver,
+    stateHint: order.stateHint,
+    note: order.note,
+    items: items,
+    subtotal: subtotal,
+    discount: discount,
+    tax: tax,
+    serviceFee: serviceFee
+  );
 
   OrderDetailsEntity copyWith({OrderStatus? status})
-  => OrderDetailsEntity(
+  => withOrder(OrderEntity(
     id: id,
     number: number,
     status: status ?? this.status,
     customerName: customerName,
     customerPhone: customerPhone,
     address: address,
-    items: items,
-    subtotal: subtotal,
+    total: total,
+    amountDue: amountDue,
     deliveryFee: deliveryFee,
-    total: total
-  );
+    // An order that ended can't be delivered anymore.
+    canDeliver: canDeliver && (status?.isActive ?? true),
+    stateHint: stateHint,
+    note: note
+  ));
 }
-
-class const DeliveryAddressEntity({
-  required final String description,
-  /// Null when the customer didn't pin the location, so the [description] is searched for instead.
-  required final double? latitude,
-  required final double? longitude
-});
 
 class const OrderItemEntity({
   required final String name,
-  required final int quantity
+  required final int quantity,
+  /// e.g. without onions.
+  required final String? note
 });

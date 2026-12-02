@@ -1,5 +1,9 @@
+/// The order's status as far as the rider is concerned, it moves in this order until it ends.
 enum OrderStatus {
-  inDelivery,
+  /// Assigned to the rider, who hasn't picked it up yet.
+  assigned,
+  pickedUp,
+  onTheWay,
   delivered,
   notDelivered,
   cancelled;
@@ -8,6 +12,6 @@ enum OrderStatus {
   static OrderStatus? fromJson(dynamic value)
   => OrderStatus.values.asNameMap()[value];
 
-  /// Only an order on its way can be marked as delivered or not.
-  bool get isActive => this == inDelivery;
+  /// Still with the rider, so it can move on, or be marked as not delivered.
+  bool get isActive => this == assigned || this == pickedUp || this == onTheWay;
 }

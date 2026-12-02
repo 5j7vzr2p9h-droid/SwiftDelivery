@@ -116,12 +116,6 @@ abstract class AppLocalizations {
   /// **'ادخل بيانات حسابك للمتابعة'**
   String get loginSubtitle;
 
-  /// No description provided for @phoneNumber.
-  ///
-  /// In ar, this message translates to:
-  /// **'رقم الموبايل'**
-  String get phoneNumber;
-
   /// No description provided for @password.
   ///
   /// In ar, this message translates to:
@@ -133,18 +127,6 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تذكرني'**
   String get rememberMe;
-
-  /// No description provided for @phoneIsRequired.
-  ///
-  /// In ar, this message translates to:
-  /// **'رقم الموبايل مطلوب'**
-  String get phoneIsRequired;
-
-  /// No description provided for @invalidPhoneNumber.
-  ///
-  /// In ar, this message translates to:
-  /// **'رقم الموبايل غير صحيح'**
-  String get invalidPhoneNumber;
 
   /// No description provided for @passwordIsRequired.
   ///
@@ -535,6 +517,90 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تتم مشاركة موقعك مع الإدارة أثناء العمل'**
   String get locationSharingNotification;
+
+  /// No description provided for @username.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم'**
+  String get username;
+
+  /// No description provided for @usernameIsRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المستخدم مطلوب'**
+  String get usernameIsRequired;
+
+  /// No description provided for @assigned.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الاستلام'**
+  String get assigned;
+
+  /// No description provided for @pickedUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاستلام'**
+  String get pickedUp;
+
+  /// No description provided for @onTheWay.
+  ///
+  /// In ar, this message translates to:
+  /// **'في الطريق'**
+  String get onTheWay;
+
+  /// No description provided for @markAsPickedUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'استلمت الطلب'**
+  String get markAsPickedUp;
+
+  /// No description provided for @markAsOnTheWay.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء التوصيل'**
+  String get markAsOnTheWay;
+
+  /// No description provided for @discount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصم'**
+  String get discount;
+
+  /// No description provided for @tax.
+  ///
+  /// In ar, this message translates to:
+  /// **'الضريبة'**
+  String get tax;
+
+  /// No description provided for @serviceFee.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمة'**
+  String get serviceFee;
+
+  /// No description provided for @amountToCollect.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطلوب تحصيله'**
+  String get amountToCollect;
+
+  /// No description provided for @collectedAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحصيل {amount}'**
+  String collectedAmount(String amount);
+
+  /// No description provided for @customerNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة العميل'**
+  String get customerNote;
+
+  /// No description provided for @notDeliveredRequiredNoteHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سببًا تفصيليًا (مطلوب)'**
+  String get notDeliveredRequiredNoteHint;
 }
 
 class _AppLocalizationsDelegate

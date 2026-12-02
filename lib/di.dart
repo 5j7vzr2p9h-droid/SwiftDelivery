@@ -1,6 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -15,17 +15,12 @@ import 'core/services/location_service.dart';
 import 'core/services/network_info.dart';
 import 'core/utils/api_endpoints.dart';
 import 'core/utils/app_locales.dart';
-import 'fake_data/fake_auth_remote_datasource.dart';
-import 'fake_data/fake_data_config.dart';
-import 'fake_data/fake_orders_remote_datasource.dart';
-import 'fake_data/fake_profile_remote_datasource.dart';
-import 'fake_data/fake_tracking_remote_datasource.dart';
 import 'features/directions/data/datasources/directions_remote_datasource.dart';
 import 'features/directions/data/repositories/directions_repository_impl.dart';
 import 'features/directions/domain/repositories/directions_repository.dart';
 import 'features/directions/domain/usecases/get_route_usecase.dart';
 import 'features/directions/presentation/viewmodels/directions_viewmodel/directions_cubit.dart';
-import 'features/orders/domain/entities/order_details_entity.dart';
+import 'features/orders/domain/entities/delivery_address_entity.dart';
 import 'features/tracking/data/datasources/tracking_remote_datasource.dart';
 import 'features/tracking/data/repositories/tracking_repository_impl.dart';
 import 'features/tracking/domain/repositories/tracking_repository.dart';
@@ -48,6 +43,8 @@ import 'features/orders/domain/usecases/get_orders_statistics_usecase.dart';
 import 'features/orders/domain/usecases/get_orders_usecase.dart';
 import 'features/orders/domain/usecases/mark_order_as_delivered_usecase.dart';
 import 'features/orders/domain/usecases/mark_order_as_not_delivered_usecase.dart';
+import 'features/orders/domain/usecases/mark_order_as_on_the_way_usecase.dart';
+import 'features/orders/domain/usecases/mark_order_as_picked_up_usecase.dart';
 import 'features/orders/presentation/viewmodels/not_delivered_reasons_viewmodel/not_delivered_reasons_cubit.dart';
 import 'features/orders/presentation/viewmodels/order_delivery_viewmodel/order_delivery_cubit.dart';
 import 'features/orders/presentation/viewmodels/order_details_viewmodel/order_details_cubit.dart';
@@ -102,10 +99,9 @@ Future<String?> setupDependencyInjection() async{
   getIt.registerLazySingleton<Dio>(() => dio);
 
   // Google's own APIs, apart from the backend's client so neither gets the other's headers.
-  assert(
-    GoogleMapsConfig.apiKey.isNotEmpty,
-    "MAPS_API_KEY is missing, run the app with --dart-define-from-file=.env"
-  );
+  // A warning, not an assertion: only the route needs the key, the rest of the app works without it.
+  if(kDebugMode && GoogleMapsConfig.apiKey.isEmpty)
+    debugPrint("MAPS_API_KEY is missing, the route won't load. Run the app with --dart-define-from-file=.env");
   final Dio googleMapsDio = Dio(
     BaseOptions(
       baseUrl: GoogleMapsConfig.routesBaseUrl,
@@ -118,19 +114,11 @@ Future<String?> setupDependencyInjection() async{
     googleMapsDio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
   getIt.registerLazySingleton<Dio>(() => googleMapsDio, instanceName: googleMapsDioName);
 
-  // Datasources, fake until the backend is ready (see fake_data_config.dart).
-  getIt.registerLazySingleton<AuthRemoteDatasource>(() => useFakeData
-    ? const FakeAuthRemoteDatasource()
-    : AuthRemoteDatasourceImpl(getIt<Dio>()));
-  getIt.registerLazySingleton<ProfileRemoteDatasource>(() => useFakeData
-    ? const FakeProfileRemoteDatasource()
-    : ProfileRemoteDatasourceImpl(getIt<Dio>()));
-  getIt.registerLazySingleton<OrdersRemoteDatasource>(() => useFakeData
-    ? FakeOrdersRemoteDatasource()
-    : OrdersRemoteDatasourceImpl(getIt<Dio>()));
-  getIt.registerLazySingleton<TrackingRemoteDatasource>(() => useFakeData
-    ? const FakeTrackingRemoteDatasource()
-    : TrackingRemoteDatasourceImpl(getIt<Dio>()));
+  // Datasources
+  getIt.registerLazySingleton<AuthRemoteDatasource>(() => AuthRemoteDatasourceImpl(getIt<Dio>()));
+  getIt.registerLazySingleton<ProfileRemoteDatasource>(() => ProfileRemoteDatasourceImpl(getIt<Dio>()));
+  getIt.registerLazySingleton<OrdersRemoteDatasource>(() => OrdersRemoteDatasourceImpl(getIt<Dio>()));
+  getIt.registerLazySingleton<TrackingRemoteDatasource>(() => TrackingRemoteDatasourceImpl(getIt<Dio>()));
   getIt.registerLazySingleton<DirectionsRemoteDatasource>(
     () => DirectionsRemoteDatasourceImpl(getIt<Dio>(instanceName: googleMapsDioName))
   );
@@ -147,7 +135,8 @@ Future<String?> setupDependencyInjection() async{
   ));
   getIt.registerLazySingleton<OrdersRepository>(() => OrdersRepositoryImpl(
     requestGuard: getIt<RequestGuard>(),
-    remoteDatasource: getIt<OrdersRemoteDatasource>()
+    remoteDatasource: getIt<OrdersRemoteDatasource>(),
+    locationService: getIt<LocationService>()
   ));
   getIt.registerLazySingleton<TrackingRepository>(() => TrackingRepositoryImpl(
     requestGuard: getIt<RequestGuard>(),
@@ -165,6 +154,8 @@ Future<String?> setupDependencyInjection() async{
   getIt.registerLazySingleton<GetOrdersUsecase>(() => GetOrdersUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<GetOrdersStatisticsUsecase>(() => GetOrdersStatisticsUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<GetOrderDetailsUsecase>(() => GetOrderDetailsUsecase(getIt<OrdersRepository>()));
+  getIt.registerLazySingleton<MarkOrderAsPickedUpUsecase>(() => MarkOrderAsPickedUpUsecase(getIt<OrdersRepository>()));
+  getIt.registerLazySingleton<MarkOrderAsOnTheWayUsecase>(() => MarkOrderAsOnTheWayUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<MarkOrderAsDeliveredUsecase>(() => MarkOrderAsDeliveredUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<MarkOrderAsNotDeliveredUsecase>(() => MarkOrderAsNotDeliveredUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<GetNotDeliveredReasonsUsecase>(() => GetNotDeliveredReasonsUsecase(getIt<OrdersRepository>()));
@@ -182,6 +173,8 @@ Future<String?> setupDependencyInjection() async{
   );
   getIt.registerFactoryParam<OrderDeliveryCubit, int, void>(
     (int orderId, void _) => OrderDeliveryCubit(
+      markOrderAsPickedUpUsecase: getIt<MarkOrderAsPickedUpUsecase>(),
+      markOrderAsOnTheWayUsecase: getIt<MarkOrderAsOnTheWayUsecase>(),
       markOrderAsDeliveredUsecase: getIt<MarkOrderAsDeliveredUsecase>(),
       markOrderAsNotDeliveredUsecase: getIt<MarkOrderAsNotDeliveredUsecase>(),
       orderId: orderId

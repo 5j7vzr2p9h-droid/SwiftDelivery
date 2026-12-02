@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/entities/geo_point_entity.dart';
 import '../../../../core/errors/failures.dart';
-import '../../../orders/domain/entities/order_details_entity.dart';
+import '../../../orders/domain/entities/delivery_address_entity.dart';
 import '../entities/route_entity.dart';
 
 abstract interface class DirectionsRepository {

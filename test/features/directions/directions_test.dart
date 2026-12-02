@@ -9,7 +9,7 @@ import 'package:white_label_delivery/features/directions/domain/repositories/dir
 import 'package:white_label_delivery/features/directions/domain/usecases/get_route_usecase.dart';
 import 'package:white_label_delivery/features/directions/presentation/viewmodels/directions_viewmodel/directions_cubit.dart';
 import 'package:white_label_delivery/features/directions/presentation/viewmodels/directions_viewmodel/directions_state.dart';
-import 'package:white_label_delivery/features/orders/domain/entities/order_details_entity.dart';
+import 'package:white_label_delivery/features/orders/domain/entities/delivery_address_entity.dart';
 
 /// A straight street northwards, about 1.1 km long.
 const RouteEntity _route = RouteEntity(

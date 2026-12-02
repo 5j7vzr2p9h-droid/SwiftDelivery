@@ -6,6 +6,7 @@ import '../../../../core/constants/numerical_values.dart';
 import '../../../../core/extensions/context_l10n.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../domain/entities/delivery_address_entity.dart';
 import '../../domain/entities/order_details_entity.dart';
 import 'call_button.dart';
 
@@ -73,6 +74,23 @@ final class const CustomerCard(final OrderDetailsEntity _order, {super.key}) ext
                   style: TextStyles.font14Weight400.copyWith(color: AppColors.of(context).subtitle)
                 )
               ),
+              if(_order.note case final String note) ...<Widget>[
+                const SizedBox(height: 4.0),
+                Row(
+                  spacing: 4.0,
+                  children: <Widget>[
+                    Icon(Icons.sticky_note_2_outlined, color: Theme.of(context).colorScheme.primary),
+                    Text(context.l10n.customerNote, style: TextStyles.font16Weight700)
+                  ]
+                ),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 28.0),
+                  child: Text(
+                    note,
+                    style: TextStyles.font14Weight400.copyWith(color: AppColors.of(context).subtitle)
+                  )
+                )
+              ],
               const SizedBox(height: 8.0),
               _OpenMapButton(_order.address)
             ]

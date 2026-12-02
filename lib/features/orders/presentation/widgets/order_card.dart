@@ -52,7 +52,7 @@ final class const OrderCard({
                             style: TextStyles.font16Weight700
                           ),
                           Text(
-                            _order.address,
+                            _order.address.description,
                             maxLines: 1,
                             overflow: .ellipsis,
                             style: TextStyles.font12Weight400.copyWith(color: subtitleColor)
@@ -63,21 +63,10 @@ final class const OrderCard({
                     CallButton(_order.customerPhone)
                   ]
                 ),
-                Row(
-                  children: <Widget>[
-                    _IconLabel(
-                      icon: Icons.inventory_2_outlined,
-                      iconColor: subtitleColor,
-                      label: context.l10n.amountWithCurrency(_order.total.formatted)
-                    ),
-                    const Spacer(),
-                    if(_order.distanceInKm case final double distance)
-                      _IconLabel(
-                        icon: Icons.location_on_rounded,
-                        iconColor: Theme.of(context).colorScheme.primary,
-                        label: context.l10n.distanceInKm(distance.formatted)
-                      )
-                  ]
+                _IconLabel(
+                  icon: Icons.inventory_2_outlined,
+                  iconColor: subtitleColor,
+                  label: context.l10n.amountWithCurrency(_order.total.formatted)
                 )
               ]
             )

@@ -14,11 +14,11 @@ final class const AuthRepositoryImpl({
 
   @override
   Future<Either<Failure, Unit>> login({
-    required String phone,
+    required String username,
     required String password,
     required bool rememberMe
   }) => _requestGuard<Unit>(() async{
-    final String accessToken = await _remoteDatasource.login(phone: phone, password: password);
+    final String accessToken = await _remoteDatasource.login(username: username, password: password);
     // Otherwise the token lives only in the requests' headers, until the app is closed.
     return rememberMe
       ? _localDatasource.saveAccessToken(accessToken)

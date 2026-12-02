@@ -8,7 +8,7 @@ import '../../../../core/utils/text_styles.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../domain/entities/order_details_entity.dart';
 
-/// What the rider collects from the customer.
+/// What the order costs, and what the rider collects from the customer.
 final class const OrderPriceSummary(final OrderDetailsEntity _order, {super.key}) extends StatelessWidget {
 
   @override
@@ -23,7 +23,12 @@ final class const OrderPriceSummary(final OrderDetailsEntity _order, {super.key}
             spacing: 8.0,
             children: <Widget>[
               _PriceRow(label: context.l10n.orderValue, amount: _order.subtotal),
-              _PriceRow(label: context.l10n.deliveryFee, amount: _order.deliveryFee)
+              // Most orders have none of them, so they're shown only when there's one.
+              if(_order.discount > 0) _PriceRow(label: context.l10n.discount, amount: _order.discount),
+              if(_order.tax > 0) _PriceRow(label: context.l10n.tax, amount: _order.tax),
+              if(_order.serviceFee > 0) _PriceRow(label: context.l10n.serviceFee, amount: _order.serviceFee),
+              _PriceRow(label: context.l10n.deliveryFee, amount: _order.deliveryFee),
+              _PriceRow(label: context.l10n.total, amount: _order.total, style: TextStyles.font16Weight700)
             ]
           )
         ),
@@ -32,8 +37,8 @@ final class const OrderPriceSummary(final OrderDetailsEntity _order, {super.key}
           child: Padding(
             padding: const EdgeInsets.all(defaultItemsSeparator),
             child: _PriceRow(
-              label: context.l10n.total,
-              amount: _order.total,
+              label: context.l10n.amountToCollect,
+              amount: _order.amountDue,
               style: TextStyles.font20Weight700.copyWith(color: AppColors.of(context).onHighlightContainer)
             )
           )

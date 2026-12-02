@@ -7,9 +7,10 @@ final class const RiderModel({
 }) extends RiderEntity{
 
   factory RiderModel.fromJson(dynamic json){
+    // The backend has neither the driver's photo nor notifications yet, they're read once it sends them.
     final String? imageUrl = json["imageUrl"];
     return RiderModel(
-      name: json["name"] ?? '',
+      name: json["driverName"] ?? json["name"] ?? '',
       imageUrl: imageUrl == null || imageUrl.isEmpty ? null : imageUrl,
       unreadNotificationsCount: json["unreadNotificationsCount"] ?? 0
     );

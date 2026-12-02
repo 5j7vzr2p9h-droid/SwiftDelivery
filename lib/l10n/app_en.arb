@@ -3,11 +3,8 @@
   "ridersApp": "Riders App",
   "login": "Login",
   "loginSubtitle": "Enter your account details to continue",
-  "phoneNumber": "Phone number",
   "password": "Password",
   "rememberMe": "Remember me",
-  "phoneIsRequired": "Phone number is required",
-  "invalidPhoneNumber": "Invalid phone number",
   "passwordIsRequired": "Password is required",
   "greeting": "Hello, {name}",
   "deliveryRider": "Delivery rider",
@@ -96,5 +93,26 @@
   "enableLocation": "Turn on",
   "allowLocationAccess": "Allow",
   "openSettings": "Settings",
-  "locationSharingNotification": "Your location is shared with dispatch while you work"
+  "locationSharingNotification": "Your location is shared with dispatch while you work",
+  "username": "Username",
+  "usernameIsRequired": "Username is required",
+  "assigned": "Awaiting pickup",
+  "pickedUp": "Picked up",
+  "onTheWay": "On the way",
+  "markAsPickedUp": "I picked up the order",
+  "markAsOnTheWay": "Start delivery",
+  "discount": "Discount",
+  "tax": "Tax",
+  "serviceFee": "Service",
+  "amountToCollect": "To collect",
+  "collectedAmount": "{amount} collected",
+  "@collectedAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "customerNote": "Customer's note",
+  "notDeliveredRequiredNoteHint": "Write a detailed reason (required)"
 }

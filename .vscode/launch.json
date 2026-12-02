@@ -2,16 +2,10 @@
   "version": "0.2.0",
   "configurations": [
     {
+      // `.env` is passed by settings.json, to every run.
       "name": "white_label_delivery",
       "request": "launch",
-      "type": "dart",
-      "toolArgs": ["--dart-define-from-file=.env"]
-    },
-    {
-      "name": "white_label_delivery (real API)",
-      "request": "launch",
-      "type": "dart",
-      "toolArgs": ["--dart-define-from-file=.env", "--dart-define=USE_FAKE_DATA=false"]
+      "type": "dart"
     }
   ]
 }

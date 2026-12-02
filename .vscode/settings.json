@@ -1,0 +1,4 @@
+{
+  // Every run (F5, the Run link above main, the run button) reads the secrets of `.env`, e.g. MAPS_API_KEY.
+  "dart.flutterRunAdditionalArgs": ["--dart-define-from-file=.env"]
+}

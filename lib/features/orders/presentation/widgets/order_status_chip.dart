@@ -9,7 +9,7 @@ final class const OrderStatusChip(final OrderStatus _status, {super.key}) extend
 
   ({Color background, Color foreground}) _colors(BuildContext context)
   => switch(_status){
-    .inDelivery => (
+    .assigned || .pickedUp || .onTheWay => (
       background: AppColors.of(context).highlightContainer!,
       foreground: AppColors.of(context).onHighlightContainer!
     ),
@@ -29,7 +29,9 @@ final class const OrderStatusChip(final OrderStatus _status, {super.key}) extend
 
   String _label(BuildContext context)
   => switch(_status){
-    .inDelivery => context.l10n.inDelivery,
+    .assigned => context.l10n.assigned,
+    .pickedUp => context.l10n.pickedUp,
+    .onTheWay => context.l10n.onTheWay,
     .delivered => context.l10n.delivered,
     .notDelivered => context.l10n.notDelivered,
     .cancelled => context.l10n.cancelled

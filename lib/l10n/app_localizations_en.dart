@@ -19,19 +19,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginSubtitle => 'Enter your account details to continue';
 
   @override
-  String get phoneNumber => 'Phone number';
-
-  @override
   String get password => 'Password';
 
   @override
   String get rememberMe => 'Remember me';
-
-  @override
-  String get phoneIsRequired => 'Phone number is required';
-
-  @override
-  String get invalidPhoneNumber => 'Invalid phone number';
 
   @override
   String get passwordIsRequired => 'Password is required';
@@ -250,4 +241,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get locationSharingNotification =>
       'Your location is shared with dispatch while you work';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get usernameIsRequired => 'Username is required';
+
+  @override
+  String get assigned => 'Awaiting pickup';
+
+  @override
+  String get pickedUp => 'Picked up';
+
+  @override
+  String get onTheWay => 'On the way';
+
+  @override
+  String get markAsPickedUp => 'I picked up the order';
+
+  @override
+  String get markAsOnTheWay => 'Start delivery';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get tax => 'Tax';
+
+  @override
+  String get serviceFee => 'Service';
+
+  @override
+  String get amountToCollect => 'To collect';
+
+  @override
+  String collectedAmount(String amount) {
+    return '$amount collected';
+  }
+
+  @override
+  String get customerNote => 'Customer\'s note';
+
+  @override
+  String get notDeliveredRequiredNoteHint =>
+      'Write a detailed reason (required)';
 }

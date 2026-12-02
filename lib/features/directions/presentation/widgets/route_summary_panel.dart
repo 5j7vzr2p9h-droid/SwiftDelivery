@@ -8,7 +8,7 @@ import '../../../../core/services/external_launcher.dart';
 import '../../../../core/utils/snack_bar_message.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../../../di.dart';
-import '../../../orders/domain/entities/order_details_entity.dart';
+import '../../../orders/domain/entities/delivery_address_entity.dart';
 import '../viewmodels/directions_viewmodel/directions_state.dart';
 
 /// What's left of the way to the customer, under the map.

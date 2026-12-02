@@ -8,7 +8,7 @@ import '../../../../core/constants/numerical_values.dart';
 import '../../../../core/entities/device_position_entity.dart';
 import '../../../../core/entities/geo_point_entity.dart';
 import '../../../../core/extensions/context_l10n.dart';
-import '../../../orders/domain/entities/order_details_entity.dart';
+import '../../../orders/domain/entities/delivery_address_entity.dart';
 import '../viewmodels/directions_viewmodel/directions_state.dart';
 
 /// The route on the map, with the camera following the rider until they move the map themselves.

@@ -14,7 +14,7 @@ import 'fake_orders_repository.dart';
 
 Either<Failure, PaginatedListEntity<OrderEntity>> _page(List<int> ids, {required int count})
 => Right(PaginatedListEntity<OrderEntity>(
-  pageIndex: 0,
+  pageIndex: 1,
   pageSize: 20,
   count: count,
   items: ids.map(fakeOrder).toList()
@@ -27,7 +27,7 @@ void main(){
   test("loads the first page, then appends the next ones until the end", () async{
     final FakeOrdersRepository repository = FakeOrdersRepository(
       (OrdersFilter _, String _, int pageIndex) => switch(pageIndex){
-        0 => _page(<int>[1, 2], count: 3),
+        1 => _page(<int>[1, 2], count: 3),
         // Repeats the 2nd order, as when an order's status changes between two pages.
         _ => _page(<int>[2, 3], count: 3)
       }
@@ -51,7 +51,7 @@ void main(){
   test("keeps the loaded pages when the next one fails, and retries it only when asked", () async{
     bool isOffline = true;
     final FakeOrdersRepository repository = FakeOrdersRepository(
-      (OrdersFilter _, String _, int pageIndex) => pageIndex == 0
+      (OrdersFilter _, String _, int pageIndex) => pageIndex == 1
         ? _page(<int>[1], count: 2)
         : isOffline ? const Left(OfflineFailure()) : _page(<int>[2], count: 2)
     );
@@ -86,7 +86,7 @@ void main(){
     expect((cubit.state as OrdersGetSuccessState).filter, OrdersFilter.finished);
 
     await cubit.search("  3509 ");
-    expect(repository.requests.last, (filter: OrdersFilter.finished, searchQuery: "3509", pageIndex: 0));
+    expect(repository.requests.last, (filter: OrdersFilter.finished, searchQuery: "3509", pageIndex: 1));
     expect((cubit.state as OrdersGetSuccessState).searchQuery, "3509");
 
     // The same filter or query isn't fetched again.
