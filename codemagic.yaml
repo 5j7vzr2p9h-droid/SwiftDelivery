@@ -1,0 +1,74 @@
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+    # The App Store Connect API key, added in Codemagic → Team settings → Integrations → Developer Portal.
+    # Its name there must match this one.
+    integrations:
+      app_store_connect: Codemagic
+
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      # Codemagic → App settings → Environment variables, group `app_secrets` (mark them Secret):
+      #   MAPS_API_KEY  required, the iOS Google Maps key.
+      #   BASE_URL      optional, overrides the API url baked in `ApiEndpoints` (keep the trailing slash).
+      groups:
+        - app_secrets
+      # Picks the distribution certificate and the App Store profile uploaded to Codemagic → Team settings
+      # → Code signing identities.
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.swiftdelivery.driver
+      vars:
+        # The app's Apple ID: App Store Connect → the app → App Information → Apple ID (digits only).
+        APP_STORE_APPLE_ID: 6841643790
+
+    # Started by hand from Codemagic. To build on every push to main instead, uncomment:
+    # triggering:
+    #   events:
+    #     - push
+    #   branch_patterns:
+    #     - pattern: main
+
+    scripts:
+      - name: Create .env
+        # `.env` is git-ignored, the Dart build (--dart-define-from-file) and the iOS xcconfigs both read it.
+        script: |
+          : "${MAPS_API_KEY:?MAPS_API_KEY is missing, add it to the app_secrets group}"
+          echo "MAPS_API_KEY=$MAPS_API_KEY" > .env
+          if [ -n "$BASE_URL" ]; then
+            echo "BASE_URL=$BASE_URL" >> .env
+          fi
+
+      - name: Get packages
+        script: flutter pub get
+
+      - name: Set up code signing
+        script: xcode-project use-profiles
+
+      - name: Build ipa
+        # The version name comes from pubspec.yaml, the build number is one past the latest on TestFlight,
+        # so builds never clash without editing pubspec for every upload.
+        script: |
+          LATEST_BUILD=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          flutter build ipa --release \
+            --build-number=$((LATEST_BUILD + 1)) \
+            --dart-define-from-file=.env \
+            --export-options-plist=/Users/builder/export_options.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        # External testers need a group name from App Store Connect → TestFlight, internal testers get it anyway.
+        # beta_groups:
+        #   - TODO_GROUP_NAME

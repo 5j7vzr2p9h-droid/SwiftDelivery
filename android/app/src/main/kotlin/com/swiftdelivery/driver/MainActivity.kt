@@ -1,4 +1,4 @@
-package com.example.white_label_delivery
+package com.swiftdelivery.driver
 
 import io.flutter.embedding.android.FlutterActivity
 

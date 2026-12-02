@@ -19,7 +19,7 @@ val mapsApiKey: String = secrets.getProperty("MAPS_API_KEY")
     ?: ""
 
 android {
-    namespace = "com.example.white_label_delivery"
+    namespace = "com.swiftdelivery.driver"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -30,8 +30,7 @@ android {
 
     defaultConfig {
         manifestPlaceholders["mapsApiKey"] = mapsApiKey
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.white_label_delivery"
+        applicationId = "com.swiftdelivery.driver"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
