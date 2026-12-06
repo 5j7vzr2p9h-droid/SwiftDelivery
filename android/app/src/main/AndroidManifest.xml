@@ -16,6 +16,12 @@
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="${mapsApiKey}"/>
+        <!-- The channel FCM shows a push in when the message names none. Must match the id MainActivity creates
+             and DriverApp__Firebase__AndroidChannelId on the server: Android 8+ drops a notification whose channel
+             does not exist, with only a log line on the device. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="driver_orders"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"
