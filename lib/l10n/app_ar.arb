@@ -42,8 +42,6 @@
   "orders": "الطلبات",
   "reports": "التقارير",
   "account": "الحساب",
-  "comingSoon": "قريباً",
-  "comingSoonDescription": "هذه الصفحة قيد التطوير",
   "orderDetails": "تفاصيل الطلب",
   "address": "العنوان",
   "openAddressOnMap": "فتح العنوان على الخريطة",
@@ -137,8 +135,6 @@
   "assigned": "بانتظار الاستلام",
   "pickedUp": "تم الاستلام",
   "onTheWay": "في الطريق",
-  "markAsPickedUp": "استلمت الطلب",
-  "markAsOnTheWay": "بدء التوصيل",
   "discount": "الخصم",
   "tax": "الضريبة",
   "serviceFee": "الخدمة",
@@ -152,5 +148,52 @@
     }
   },
   "customerNote": "ملاحظة العميل",
-  "notDeliveredRequiredNoteHint": "اكتب سببًا تفصيليًا (مطلوب)"
+  "notDeliveredRequiredNoteHint": "اكتب سببًا تفصيليًا (مطلوب)",
+  "logout": "تسجيل الخروج",
+  "logoutConfirmationTitle": "تسجيل الخروج؟",
+  "logoutConfirmationMessage": "لن تصلك الطلبات الجديدة حتى تسجل دخولك مرة أخرى",
+  "phoneNumber": "رقم الهاتف",
+  "branch": "الفرع",
+  "todaySummary": "ملخص اليوم",
+  "currentOrders": "الطلبات الحالية",
+  "viewAll": "عرض الكل",
+  "periodToday": "اليوم",
+  "periodLast7Days": "آخر 7 أيام",
+  "periodThisMonth": "هذا الشهر",
+  "periodCustom": "فترة أخرى",
+  "dateRange": "{from} - {to}",
+  "@dateRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "statementRangeTooLong": "اختر فترة لا تزيد عن {days} يومًا",
+  "@statementRangeTooLong": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "collectedTotal": "المحصّل",
+  "settledTotal": "تمت تسويته",
+  "balanceToSettle": "المتبقي معك",
+  "collections": "التحصيلات",
+  "settlements": "التسويات",
+  "noStatementRecords": "لا يوجد شيء في هذه الفترة",
+  "orderWithNumber": "طلب #{number}",
+  "@orderWithNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "settlement": "تسوية",
+  "accountStatement": "كشف الحساب"
 }

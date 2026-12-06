@@ -91,12 +91,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account => 'Account';
 
   @override
-  String get comingSoon => 'Coming soon';
-
-  @override
-  String get comingSoonDescription => 'This page is under development';
-
-  @override
   String get orderDetails => 'Order details';
 
   @override
@@ -258,12 +252,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onTheWay => 'On the way';
 
   @override
-  String get markAsPickedUp => 'I picked up the order';
-
-  @override
-  String get markAsOnTheWay => 'Start delivery';
-
-  @override
   String get discount => 'Discount';
 
   @override
@@ -286,4 +274,80 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notDeliveredRequiredNoteHint =>
       'Write a detailed reason (required)';
+
+  @override
+  String get logout => 'Log out';
+
+  @override
+  String get logoutConfirmationTitle => 'Log out?';
+
+  @override
+  String get logoutConfirmationMessage =>
+      'You won\'t get new orders until you log in again';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get branch => 'Branch';
+
+  @override
+  String get todaySummary => 'Today\'s summary';
+
+  @override
+  String get currentOrders => 'Current orders';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get periodToday => 'Today';
+
+  @override
+  String get periodLast7Days => 'Last 7 days';
+
+  @override
+  String get periodThisMonth => 'This month';
+
+  @override
+  String get periodCustom => 'Other period';
+
+  @override
+  String dateRange(String from, String to) {
+    return '$from - $to';
+  }
+
+  @override
+  String statementRangeTooLong(int days) {
+    return 'Choose a period of $days days at most';
+  }
+
+  @override
+  String get collectedTotal => 'Collected';
+
+  @override
+  String get settledTotal => 'Settled';
+
+  @override
+  String get balanceToSettle => 'Still with you';
+
+  @override
+  String get collections => 'Collections';
+
+  @override
+  String get settlements => 'Settlements';
+
+  @override
+  String get noStatementRecords => 'Nothing in this period';
+
+  @override
+  String orderWithNumber(String number) {
+    return 'Order #$number';
+  }
+
+  @override
+  String get settlement => 'Settlement';
+
+  @override
+  String get accountStatement => 'Account statement';
 }

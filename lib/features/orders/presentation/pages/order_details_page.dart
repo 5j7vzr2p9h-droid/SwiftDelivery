@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/theming/app_colors.dart';
 import '../../../../core/constants/numerical_values.dart';
+import '../../../../core/entities/push_notification_entity.dart';
 import '../../../../core/enums/order_status.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/extensions/context_l10n.dart';
@@ -10,6 +11,8 @@ import '../../../../core/extensions/failure_message.dart';
 import '../../../../core/utils/snack_bar_message.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../../../core/widgets/failure_place_holder.dart';
+import '../../../notifications/presentation/viewmodels/push_notifications_viewmodel/push_notifications_cubit.dart';
+import '../../../notifications/presentation/viewmodels/push_notifications_viewmodel/push_notifications_state.dart';
 import '../../domain/entities/delivery_result_entity.dart';
 import '../../domain/entities/order_details_entity.dart';
 import '../../domain/entities/order_entity.dart';
@@ -29,9 +32,6 @@ final class const OrderDetailsPage({super.key}) extends StatelessWidget {
 
   void _onDeliveryStateChanged(BuildContext context, OrderDeliveryState state) async{
     switch(state){
-      case MoveOrderSuccessState(:final OrderEntity order):
-        context.read<OrderDetailsCubit>().onOrderUpdated(order);
-        SnackBarMessage.showSuccessMessage(context, context.l10n.orderStatusUpdated);
       case MarkAsDeliveredSuccessState(:final DeliveryResultEntity result):
         final OrderDetailsCubit orderDetailsCubit = context.read<OrderDetailsCubit>()
           ..onStatusChanged(.delivered);
@@ -44,22 +44,38 @@ final class const OrderDetailsPage({super.key}) extends StatelessWidget {
           if(isBackToOrders && context.mounted)
             Navigator.pop(context);
         }
-      case MoveOrderFailureState(:final Failure failure) || MarkAsDeliveredFailureState(:final Failure failure):
+      case MarkAsDeliveredFailureState(:final Failure failure):
         SnackBarMessage.showErrorMessage(context, failure.mapFailureToMessage(context));
       case MarkAsNotDeliveredSuccessState(:final OrderEntity order):
         context.read<OrderDetailsCubit>().onOrderUpdated(order);
         SnackBarMessage.showSuccessMessage(context, context.l10n.orderStatusUpdated);
       // The not delivered dialog shows its own failures.
-      case OrderDeliveryInitialState() || MoveOrderLoadingState() || MarkAsDeliveredLoadingState()
+      case OrderDeliveryInitialState() || MarkAsDeliveredLoadingState()
         || MarkAsNotDeliveredLoadingState() || MarkAsNotDeliveredFailureState():
         break;
     }
   }
 
+  /// e.g. the restaurant sent it out for delivery, which lets the rider deliver it.
+  void _onPushNotification(BuildContext context, PushNotificationsState state){
+    final PushNotificationEntity? notification = switch(state){
+      PushNotificationReceivedState(:final PushNotificationEntity notification)
+        || PushNotificationOpenedState(:final PushNotificationEntity notification) => notification,
+      PushNotificationsInitialState() => null
+    };
+    final OrderDetailsCubit orderDetailsCubit = context.read<OrderDetailsCubit>();
+    if(orderDetailsCubit.state case OrderDetailsGetSuccessState(:final OrderDetailsEntity order)
+      when notification != null && order.id == notification.orderId)
+      orderDetailsCubit.refresh();
+  }
+
   @override
-  BlocListener<OrderDeliveryCubit, OrderDeliveryState> build(BuildContext context)
-  => BlocListener<OrderDeliveryCubit, OrderDeliveryState>(
-    listener: _onDeliveryStateChanged,
+  MultiBlocListener build(BuildContext context)
+  => MultiBlocListener(
+    listeners: <BlocListener>[
+      BlocListener<OrderDeliveryCubit, OrderDeliveryState>(listener: _onDeliveryStateChanged),
+      BlocListener<PushNotificationsCubit, PushNotificationsState>(listener: _onPushNotification)
+    ],
     child: BlocBuilder<OrderDetailsCubit, OrderDetailsState>(
       builder: (BuildContext context, OrderDetailsState state)
       => Scaffold(

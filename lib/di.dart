@@ -1,5 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
+import 'package:firebase_app_installations/firebase_app_installations.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -8,18 +10,26 @@ import 'package:get_it/get_it.dart';
 import 'auth_controller.dart';
 import 'config/brand/app_brand.dart';
 import 'core/constants/google_maps_config.dart';
+import 'core/enums/statement_period.dart';
 import 'core/network/auth_interceptor.dart';
 import 'core/network/request_guard.dart';
 import 'core/services/external_launcher.dart';
 import 'core/services/location_service.dart';
 import 'core/services/network_info.dart';
+import 'core/services/push_notifications_service.dart';
 import 'core/utils/api_endpoints.dart';
 import 'core/utils/app_locales.dart';
 import 'features/directions/data/datasources/directions_remote_datasource.dart';
+import 'features/home/presentation/viewmodels/current_orders_viewmodel/current_orders_cubit.dart';
 import 'features/directions/data/repositories/directions_repository_impl.dart';
 import 'features/directions/domain/repositories/directions_repository.dart';
 import 'features/directions/domain/usecases/get_route_usecase.dart';
 import 'features/directions/presentation/viewmodels/directions_viewmodel/directions_cubit.dart';
+import 'features/notifications/data/datasources/notifications_remote_datasource.dart';
+import 'features/notifications/data/repositories/notifications_repository_impl.dart';
+import 'features/notifications/domain/repositories/notifications_repository.dart';
+import 'features/notifications/domain/usecases/register_device_usecase.dart';
+import 'features/notifications/presentation/viewmodels/push_notifications_viewmodel/push_notifications_cubit.dart';
 import 'features/orders/domain/entities/delivery_address_entity.dart';
 import 'features/tracking/data/datasources/tracking_remote_datasource.dart';
 import 'features/tracking/data/repositories/tracking_repository_impl.dart';
@@ -43,8 +53,6 @@ import 'features/orders/domain/usecases/get_orders_statistics_usecase.dart';
 import 'features/orders/domain/usecases/get_orders_usecase.dart';
 import 'features/orders/domain/usecases/mark_order_as_delivered_usecase.dart';
 import 'features/orders/domain/usecases/mark_order_as_not_delivered_usecase.dart';
-import 'features/orders/domain/usecases/mark_order_as_on_the_way_usecase.dart';
-import 'features/orders/domain/usecases/mark_order_as_picked_up_usecase.dart';
 import 'features/orders/presentation/viewmodels/not_delivered_reasons_viewmodel/not_delivered_reasons_cubit.dart';
 import 'features/orders/presentation/viewmodels/order_delivery_viewmodel/order_delivery_cubit.dart';
 import 'features/orders/presentation/viewmodels/order_details_viewmodel/order_details_cubit.dart';
@@ -55,6 +63,11 @@ import 'features/profile/data/repositories/profile_repository_impl.dart';
 import 'features/profile/domain/repositories/profile_repository.dart';
 import 'features/profile/domain/usecases/get_profile_usecase.dart';
 import 'features/profile/presentation/viewmodels/profile_viewmodel/profile_cubit.dart';
+import 'features/reports/data/datasources/reports_remote_datasource.dart';
+import 'features/reports/data/repositories/reports_repository_impl.dart';
+import 'features/reports/domain/repositories/reports_repository.dart';
+import 'features/reports/domain/usecases/get_account_statement_usecase.dart';
+import 'features/reports/presentation/viewmodels/account_statement_viewmodel/account_statement_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -74,6 +87,10 @@ Future<String?> setupDependencyInjection() async{
     notificationTitle: AppBrand.name,
     // No context here, and the app is in Arabic only for now.
     notificationText: lookupAppLocalizations(const Locale(AppLocales.ar)).locationSharingNotification
+  ));
+  getIt.registerLazySingleton<PushNotificationsService>(() => FirebasePushNotificationsService(
+    messaging: FirebaseMessaging.instance,
+    installations: FirebaseInstallations.instance
   ));
 
   getIt.registerLazySingleton<AuthLocalDatasource>(() => AuthLocalDatasourceImpl(getIt<FlutterSecureStorage>()));
@@ -119,6 +136,8 @@ Future<String?> setupDependencyInjection() async{
   getIt.registerLazySingleton<ProfileRemoteDatasource>(() => ProfileRemoteDatasourceImpl(getIt<Dio>()));
   getIt.registerLazySingleton<OrdersRemoteDatasource>(() => OrdersRemoteDatasourceImpl(getIt<Dio>()));
   getIt.registerLazySingleton<TrackingRemoteDatasource>(() => TrackingRemoteDatasourceImpl(getIt<Dio>()));
+  getIt.registerLazySingleton<NotificationsRemoteDatasource>(() => NotificationsRemoteDatasourceImpl(getIt<Dio>()));
+  getIt.registerLazySingleton<ReportsRemoteDatasource>(() => ReportsRemoteDatasourceImpl(getIt<Dio>()));
   getIt.registerLazySingleton<DirectionsRemoteDatasource>(
     () => DirectionsRemoteDatasourceImpl(getIt<Dio>(instanceName: googleMapsDioName))
   );
@@ -127,7 +146,8 @@ Future<String?> setupDependencyInjection() async{
   getIt.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(
     requestGuard: getIt<RequestGuard>(),
     remoteDatasource: getIt<AuthRemoteDatasource>(),
-    localDatasource: getIt<AuthLocalDatasource>()
+    localDatasource: getIt<AuthLocalDatasource>(),
+    pushNotificationsService: getIt<PushNotificationsService>()
   ));
   getIt.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(
     requestGuard: getIt<RequestGuard>(),
@@ -146,6 +166,14 @@ Future<String?> setupDependencyInjection() async{
     requestGuard: getIt<RequestGuard>(),
     remoteDatasource: getIt<DirectionsRemoteDatasource>()
   ));
+  getIt.registerLazySingleton<NotificationsRepository>(() => NotificationsRepositoryImpl(
+    requestGuard: getIt<RequestGuard>(),
+    remoteDatasource: getIt<NotificationsRemoteDatasource>()
+  ));
+  getIt.registerLazySingleton<ReportsRepository>(() => ReportsRepositoryImpl(
+    requestGuard: getIt<RequestGuard>(),
+    remoteDatasource: getIt<ReportsRemoteDatasource>()
+  ));
 
   // Usecases
   getIt.registerLazySingleton<LoginUsecase>(() => LoginUsecase(getIt<AuthRepository>()));
@@ -154,27 +182,33 @@ Future<String?> setupDependencyInjection() async{
   getIt.registerLazySingleton<GetOrdersUsecase>(() => GetOrdersUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<GetOrdersStatisticsUsecase>(() => GetOrdersStatisticsUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<GetOrderDetailsUsecase>(() => GetOrderDetailsUsecase(getIt<OrdersRepository>()));
-  getIt.registerLazySingleton<MarkOrderAsPickedUpUsecase>(() => MarkOrderAsPickedUpUsecase(getIt<OrdersRepository>()));
-  getIt.registerLazySingleton<MarkOrderAsOnTheWayUsecase>(() => MarkOrderAsOnTheWayUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<MarkOrderAsDeliveredUsecase>(() => MarkOrderAsDeliveredUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<MarkOrderAsNotDeliveredUsecase>(() => MarkOrderAsNotDeliveredUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<GetNotDeliveredReasonsUsecase>(() => GetNotDeliveredReasonsUsecase(getIt<OrdersRepository>()));
   getIt.registerLazySingleton<SendRiderLocationUsecase>(() => SendRiderLocationUsecase(getIt<TrackingRepository>()));
   getIt.registerLazySingleton<GetRouteUsecase>(() => GetRouteUsecase(getIt<DirectionsRepository>()));
+  getIt.registerLazySingleton<RegisterDeviceUsecase>(() => RegisterDeviceUsecase(getIt<NotificationsRepository>()));
+  getIt.registerLazySingleton<GetAccountStatementUsecase>(() => GetAccountStatementUsecase(getIt<ReportsRepository>()));
 
   // Viewmodels
   getIt.registerLazySingleton<AuthCubit>(() => AuthCubit(getIt<LogoutUsecase>()));
+  getIt.registerLazySingleton<PushNotificationsCubit>(() => PushNotificationsCubit(
+    pushNotificationsService: getIt<PushNotificationsService>(),
+    registerDeviceUsecase: getIt<RegisterDeviceUsecase>()
+  ));
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginUsecase>()));
   getIt.registerFactory<ProfileCubit>(() => ProfileCubit(getIt<GetProfileUsecase>()));
   getIt.registerFactory<OrdersCubit>(() => OrdersCubit(getIt<GetOrdersUsecase>()));
   getIt.registerFactory<OrdersStatisticsCubit>(() => OrdersStatisticsCubit(getIt<GetOrdersStatisticsUsecase>()));
+  getIt.registerFactory<CurrentOrdersCubit>(() => CurrentOrdersCubit(getIt<GetOrdersUsecase>()));
+  getIt.registerFactoryParam<AccountStatementCubit, StatementPeriod, void>(
+    (StatementPeriod period, void _) => AccountStatementCubit(getIt<GetAccountStatementUsecase>(), period: period)
+  );
   getIt.registerFactoryParam<OrderDetailsCubit, int, void>(
     (int orderId, void _) => OrderDetailsCubit(getIt<GetOrderDetailsUsecase>(), orderId: orderId)
   );
   getIt.registerFactoryParam<OrderDeliveryCubit, int, void>(
     (int orderId, void _) => OrderDeliveryCubit(
-      markOrderAsPickedUpUsecase: getIt<MarkOrderAsPickedUpUsecase>(),
-      markOrderAsOnTheWayUsecase: getIt<MarkOrderAsOnTheWayUsecase>(),
       markOrderAsDeliveredUsecase: getIt<MarkOrderAsDeliveredUsecase>(),
       markOrderAsNotDeliveredUsecase: getIt<MarkOrderAsNotDeliveredUsecase>(),
       orderId: orderId

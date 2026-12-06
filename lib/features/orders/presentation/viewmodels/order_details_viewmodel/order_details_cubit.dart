@@ -28,6 +28,21 @@ final class OrderDetailsCubit extends Cubit<OrderDetailsState>{
     );
   }
 
+  /// Re-fetches the order, keeping the shown one meanwhile and when it fails, e.g. when a notification says it changed.
+  Future<void> refresh() async{
+    if(state is! OrderDetailsGetSuccessState)
+      return init();
+
+    final Either<Failure, OrderDetailsEntity> result = await _getOrderDetailsUsecase(_orderId);
+
+    if(isClosed) return;
+
+    result.fold<void>(
+      (Failure _){},
+      (OrderDetailsEntity order) => emit(OrderDetailsGetSuccessState(order))
+    );
+  }
+
   /// Shows the [status] the order was just moved to, without re-fetching it.
   void onStatusChanged(OrderStatus status){
     if(state case OrderDetailsGetSuccessState(:final OrderDetailsEntity order))

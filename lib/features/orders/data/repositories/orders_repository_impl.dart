@@ -48,14 +48,6 @@ final class const OrdersRepositoryImpl({
   => _requestGuard<OrderDetailsEntity>(() => _remoteDatasource.getOrderDetails(id));
 
   @override
-  Future<Either<Failure, OrderEntity>> markAsPickedUp(int id)
-  => _requestGuard<OrderEntity>(() => _remoteDatasource.markAsPickedUp(id: id, position: _position));
-
-  @override
-  Future<Either<Failure, OrderEntity>> markAsOnTheWay(int id)
-  => _requestGuard<OrderEntity>(() => _remoteDatasource.markAsOnTheWay(id: id, position: _position));
-
-  @override
   Future<Either<Failure, DeliveryResultEntity>> markAsDelivered({
     required int id,
     required String requestId

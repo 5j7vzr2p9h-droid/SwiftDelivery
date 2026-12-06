@@ -53,12 +53,6 @@ final class FakeOrdersRepository implements OrdersRepository{
   Future<Either<Failure, OrderDetailsEntity>> getOrderDetails(int id) => throw UnimplementedError();
 
   @override
-  Future<Either<Failure, OrderEntity>> markAsPickedUp(int id) => throw UnimplementedError();
-
-  @override
-  Future<Either<Failure, OrderEntity>> markAsOnTheWay(int id) => throw UnimplementedError();
-
-  @override
   Future<Either<Failure, DeliveryResultEntity>> markAsDelivered({required int id, required String requestId})
   => throw UnimplementedError();
 

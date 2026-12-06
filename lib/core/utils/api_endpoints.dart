@@ -13,14 +13,14 @@ abstract final class ApiEndpoints {
     orders = "orders",
     ordersStatistics = "orders/statistics",
     notDeliveredReasons = "orders/not-delivered-reasons",
+    /// The rider's statement (orders, collections, settlements) between `fromUtc` and `toUtc`, 93 days at most.
+    account = "account",
     /// Where the rider's location is sent periodically, so the dispatch follows them.
-    riderLocation = "location";
+    riderLocation = "location",
+    /// Where the device's Firebase Installation ID is registered for the logged in rider's notifications.
+    device = "device";
 
   static String orderDetails(int id) => "$orders/$id";
-
-  static String markOrderAsPickedUp(int id) => "$orders/$id/picked-up";
-
-  static String markOrderAsOnTheWay(int id) => "$orders/$id/on-the-way";
 
   static String markOrderAsDelivered(int id) => "$orders/$id/delivered";
 

@@ -24,6 +24,15 @@ abstract final class SnackBarMessage {
     backgroundColor: AppColors.of(context).success!.withValues(alpha: 0.12)
   );
 
+  static void showInfoMessage(BuildContext context, String message)
+  => _show(
+    context,
+    message: message,
+    icon: Icons.notifications_rounded,
+    color: Theme.of(context).colorScheme.primary,
+    backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12)
+  );
+
   static void _show(
     BuildContext context,
     {

@@ -10,7 +10,7 @@ import '../../domain/entities/order_entity.dart';
 import '../viewmodels/order_delivery_viewmodel/order_delivery_cubit.dart';
 import '../viewmodels/order_delivery_viewmodel/order_delivery_state.dart';
 
-/// Moves the order along while it's with the rider: picked up, on the way, then delivered or not.
+/// Marks the order as delivered or not delivered while it's with the rider.
 /// Once it ended, shows how.
 final class const OrderDeliveryBottomBar(
   final OrderEntity _order,
@@ -51,27 +51,13 @@ final class const OrderDeliveryBottomBar(
                     textAlign: .center,
                     style: TextStyles.font14Weight400.copyWith(color: AppColors.of(context).subtitle)
                   ),
-                ?switch(status){
-                  .assigned => _MoveButton(
-                    label: context.l10n.markAsPickedUp,
-                    icon: Icons.inventory_2_outlined,
-                    isLoading: state is MoveOrderLoadingState,
-                    onPressed: state.isLoading ? null : cubit.markAsPickedUp
-                  ),
-                  .pickedUp => _MoveButton(
-                    label: context.l10n.markAsOnTheWay,
-                    icon: Icons.local_shipping_outlined,
-                    isLoading: state is MoveOrderLoadingState,
-                    onPressed: state.isLoading ? null : cubit.markAsOnTheWay
-                  ),
-                  .onTheWay || .delivered => _DeliveredButton(
+                if(status.isActive || status == .delivered)
+                  _DeliveredButton(
                     isDelivered: status == .delivered,
                     isLoading: state is MarkAsDeliveredLoadingState,
                     // The backend refuses it until the restaurant sends the order out for delivery.
                     onPressed: state.isLoading || !_order.canDeliver ? null : cubit.markAsDelivered
                   ),
-                  .notDelivered || .cancelled => null
-                },
                 if(status != .delivered)
                   _NotDeliveredButton(
                     onPressed: status == .notDelivered || state.isLoading ? null : _onMarkAsNotDelivered
@@ -82,28 +68,6 @@ final class const OrderDeliveryBottomBar(
         )
       )
     )
-  );
-}
-
-/// Moves the order to its next step before it's delivered.
-final class const _MoveButton({
-  required final String _label,
-  required final IconData _icon,
-  required final bool _isLoading,
-  required final VoidCallback? _onPressed
-}) extends StatelessWidget {
-
-  @override
-  ElevatedButton build(BuildContext context)
-  => ElevatedButton.icon(
-    onPressed: _onPressed,
-    icon: _isLoading
-      ? const SizedBox.square(
-        dimension: 22.0,
-        child: CircularProgressIndicator(strokeWidth: 2.5)
-      )
-      : Icon(_icon, size: 24.0),
-    label: Text(_label)
   );
 }
 

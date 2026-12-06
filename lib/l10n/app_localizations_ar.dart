@@ -90,12 +90,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get account => 'الحساب';
 
   @override
-  String get comingSoon => 'قريباً';
-
-  @override
-  String get comingSoonDescription => 'هذه الصفحة قيد التطوير';
-
-  @override
   String get orderDetails => 'تفاصيل الطلب';
 
   @override
@@ -255,12 +249,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onTheWay => 'في الطريق';
 
   @override
-  String get markAsPickedUp => 'استلمت الطلب';
-
-  @override
-  String get markAsOnTheWay => 'بدء التوصيل';
-
-  @override
   String get discount => 'الخصم';
 
   @override
@@ -282,4 +270,80 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notDeliveredRequiredNoteHint => 'اكتب سببًا تفصيليًا (مطلوب)';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get logoutConfirmationTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get logoutConfirmationMessage =>
+      'لن تصلك الطلبات الجديدة حتى تسجل دخولك مرة أخرى';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get branch => 'الفرع';
+
+  @override
+  String get todaySummary => 'ملخص اليوم';
+
+  @override
+  String get currentOrders => 'الطلبات الحالية';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get periodToday => 'اليوم';
+
+  @override
+  String get periodLast7Days => 'آخر 7 أيام';
+
+  @override
+  String get periodThisMonth => 'هذا الشهر';
+
+  @override
+  String get periodCustom => 'فترة أخرى';
+
+  @override
+  String dateRange(String from, String to) {
+    return '$from - $to';
+  }
+
+  @override
+  String statementRangeTooLong(int days) {
+    return 'اختر فترة لا تزيد عن $days يومًا';
+  }
+
+  @override
+  String get collectedTotal => 'المحصّل';
+
+  @override
+  String get settledTotal => 'تمت تسويته';
+
+  @override
+  String get balanceToSettle => 'المتبقي معك';
+
+  @override
+  String get collections => 'التحصيلات';
+
+  @override
+  String get settlements => 'التسويات';
+
+  @override
+  String get noStatementRecords => 'لا يوجد شيء في هذه الفترة';
+
+  @override
+  String orderWithNumber(String number) {
+    return 'طلب #$number';
+  }
+
+  @override
+  String get settlement => 'تسوية';
+
+  @override
+  String get accountStatement => 'كشف الحساب';
 }

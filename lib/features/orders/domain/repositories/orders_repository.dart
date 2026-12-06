@@ -21,8 +21,6 @@ abstract interface class OrdersRepository {
   });
   Future<Either<Failure, OrdersStatisticsEntity>> getOrdersStatistics();
   Future<Either<Failure, OrderDetailsEntity>> getOrderDetails(int id);
-  Future<Either<Failure, OrderEntity>> markAsPickedUp(int id);
-  Future<Either<Failure, OrderEntity>> markAsOnTheWay(int id);
   /// Retrying with the same [requestId] doesn't deliver it twice.
   Future<Either<Failure, DeliveryResultEntity>> markAsDelivered({
     required int id,

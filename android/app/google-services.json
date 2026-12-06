@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "242467633031",
+    "project_id": "swift-delivery-d044d",
+    "storage_bucket": "swift-delivery-d044d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:242467633031:android:3165d0465077665d730522",
+        "android_client_info": {
+          "package_name": "com.swiftdelivery.driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCddgsn-EDSidFxboi-WEHys_3wNeCflgg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

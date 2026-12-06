@@ -21,8 +21,6 @@ abstract interface class OrdersRemoteDatasource{
   });
   Future<OrdersStatisticsModel> getOrdersStatistics();
   Future<OrderDetailsModel> getOrderDetails(int id);
-  Future<OrderModel> markAsPickedUp({required int id, required GeoPointEntity? position});
-  Future<OrderModel> markAsOnTheWay({required int id, required GeoPointEntity? position});
   /// Sending the same [requestId] again (e.g. retrying after the connection dropped) doesn't deliver it twice.
   Future<DeliveryResultModel> markAsDelivered({
     required int id,
@@ -69,20 +67,6 @@ final class const OrdersRemoteDatasourceImpl(final Dio _dio) implements OrdersRe
   Future<OrderDetailsModel> getOrderDetails(int id) => ApiErrorHandler.guard<OrderDetailsModel>(() async{
     final Response response = await _dio.get(ApiEndpoints.orderDetails(id));
     return OrderDetailsModel.fromJson(response.data);
-  });
-
-  @override
-  Future<OrderModel> markAsPickedUp({required int id, required GeoPointEntity? position})
-  => ApiErrorHandler.guard<OrderModel>(() async{
-    final Response response = await _dio.post(ApiEndpoints.markOrderAsPickedUp(id), data: _position(position));
-    return OrderModel.fromJson(response.data);
-  });
-
-  @override
-  Future<OrderModel> markAsOnTheWay({required int id, required GeoPointEntity? position})
-  => ApiErrorHandler.guard<OrderModel>(() async{
-    final Response response = await _dio.post(ApiEndpoints.markOrderAsOnTheWay(id), data: _position(position));
-    return OrderModel.fromJson(response.data);
   });
 
   @override

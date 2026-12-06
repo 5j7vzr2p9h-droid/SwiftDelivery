@@ -248,18 +248,6 @@ abstract class AppLocalizations {
   /// **'الحساب'**
   String get account;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In ar, this message translates to:
-  /// **'قريباً'**
-  String get comingSoon;
-
-  /// No description provided for @comingSoonDescription.
-  ///
-  /// In ar, this message translates to:
-  /// **'هذه الصفحة قيد التطوير'**
-  String get comingSoonDescription;
-
   /// No description provided for @orderDetails.
   ///
   /// In ar, this message translates to:
@@ -548,18 +536,6 @@ abstract class AppLocalizations {
   /// **'في الطريق'**
   String get onTheWay;
 
-  /// No description provided for @markAsPickedUp.
-  ///
-  /// In ar, this message translates to:
-  /// **'استلمت الطلب'**
-  String get markAsPickedUp;
-
-  /// No description provided for @markAsOnTheWay.
-  ///
-  /// In ar, this message translates to:
-  /// **'بدء التوصيل'**
-  String get markAsOnTheWay;
-
   /// No description provided for @discount.
   ///
   /// In ar, this message translates to:
@@ -601,6 +577,144 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اكتب سببًا تفصيليًا (مطلوب)'**
   String get notDeliveredRequiredNoteHint;
+
+  /// No description provided for @logout.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get logout;
+
+  /// No description provided for @logoutConfirmationTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج؟'**
+  String get logoutConfirmationTitle;
+
+  /// No description provided for @logoutConfirmationMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تصلك الطلبات الجديدة حتى تسجل دخولك مرة أخرى'**
+  String get logoutConfirmationMessage;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get phoneNumber;
+
+  /// No description provided for @branch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرع'**
+  String get branch;
+
+  /// No description provided for @todaySummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص اليوم'**
+  String get todaySummary;
+
+  /// No description provided for @currentOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات الحالية'**
+  String get currentOrders;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get viewAll;
+
+  /// No description provided for @periodToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get periodToday;
+
+  /// No description provided for @periodLast7Days.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر 7 أيام'**
+  String get periodLast7Days;
+
+  /// No description provided for @periodThisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الشهر'**
+  String get periodThisMonth;
+
+  /// No description provided for @periodCustom.
+  ///
+  /// In ar, this message translates to:
+  /// **'فترة أخرى'**
+  String get periodCustom;
+
+  /// No description provided for @dateRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'{from} - {to}'**
+  String dateRange(String from, String to);
+
+  /// No description provided for @statementRangeTooLong.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر فترة لا تزيد عن {days} يومًا'**
+  String statementRangeTooLong(int days);
+
+  /// No description provided for @collectedTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحصّل'**
+  String get collectedTotal;
+
+  /// No description provided for @settledTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت تسويته'**
+  String get settledTotal;
+
+  /// No description provided for @balanceToSettle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتبقي معك'**
+  String get balanceToSettle;
+
+  /// No description provided for @collections.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحصيلات'**
+  String get collections;
+
+  /// No description provided for @settlements.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسويات'**
+  String get settlements;
+
+  /// No description provided for @noStatementRecords.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد شيء في هذه الفترة'**
+  String get noStatementRecords;
+
+  /// No description provided for @orderWithNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب #{number}'**
+  String orderWithNumber(String number);
+
+  /// No description provided for @settlement.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسوية'**
+  String get settlement;
+
+  /// No description provided for @accountStatement.
+  ///
+  /// In ar, this message translates to:
+  /// **'كشف الحساب'**
+  String get accountStatement;
 }
 
 class _AppLocalizationsDelegate

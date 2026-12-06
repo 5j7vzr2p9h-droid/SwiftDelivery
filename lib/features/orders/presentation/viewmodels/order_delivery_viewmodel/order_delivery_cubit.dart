@@ -7,14 +7,10 @@ import '../../../domain/entities/delivery_result_entity.dart';
 import '../../../domain/entities/order_entity.dart';
 import '../../../domain/usecases/mark_order_as_delivered_usecase.dart';
 import '../../../domain/usecases/mark_order_as_not_delivered_usecase.dart';
-import '../../../domain/usecases/mark_order_as_on_the_way_usecase.dart';
-import '../../../domain/usecases/mark_order_as_picked_up_usecase.dart';
 import 'order_delivery_state.dart';
 
-/// Moves an order along its delivery: picked up, on the way, then delivered or not.
+/// Ends an order's delivery: delivered or not.
 final class OrderDeliveryCubit extends Cubit<OrderDeliveryState>{
-  final MarkOrderAsPickedUpUsecase _markOrderAsPickedUpUsecase;
-  final MarkOrderAsOnTheWayUsecase _markOrderAsOnTheWayUsecase;
   final MarkOrderAsDeliveredUsecase _markOrderAsDeliveredUsecase;
   final MarkOrderAsNotDeliveredUsecase _markOrderAsNotDeliveredUsecase;
   final int _orderId;
@@ -23,34 +19,13 @@ final class OrderDeliveryCubit extends Cubit<OrderDeliveryState>{
   final String _deliveryRequestId = generateRequestId();
 
   OrderDeliveryCubit({
-    required this._markOrderAsPickedUpUsecase,
-    required this._markOrderAsOnTheWayUsecase,
     required this._markOrderAsDeliveredUsecase,
     required this._markOrderAsNotDeliveredUsecase,
     required this._orderId
   }): super(const OrderDeliveryInitialState());
 
-  Future<void> markAsPickedUp() => _move(_markOrderAsPickedUpUsecase.call);
-
-  Future<void> markAsOnTheWay() => _move(_markOrderAsOnTheWayUsecase.call);
-
-  Future<void> _move(Future<Either<Failure, OrderEntity>> Function(int orderId) usecase) async{
-    // A double tap mustn't send it twice.
-    if(state.isLoading)
-      return;
-
-    emit(const MoveOrderLoadingState());
-    final Either<Failure, OrderEntity> result = await usecase(_orderId);
-
-    if(isClosed) return;
-
-    result.fold<void>(
-      (Failure failure) => emit(MoveOrderFailureState(failure)),
-      (OrderEntity order) => emit(MoveOrderSuccessState(order))
-    );
-  }
-
   Future<void> markAsDelivered() async{
+    // A double tap mustn't send it twice.
     if(state.isLoading)
       return;
 
