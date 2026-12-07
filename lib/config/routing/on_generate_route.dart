@@ -6,6 +6,10 @@ import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/viewmodels/login_viewmodel/login_cubit.dart';
 import '../../features/directions/presentation/pages/directions_page.dart';
 import '../../features/directions/presentation/viewmodels/directions_viewmodel/directions_cubit.dart';
+import '../../features/legal/presentation/pages/privacy_policy_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
+import '../../features/notifications/presentation/viewmodels/notifications_viewmodel/notifications_cubit.dart';
+import '../../features/notifications/presentation/viewmodels/unread_notifications_count_viewmodel/unread_notifications_count_cubit.dart';
 import '../../features/orders/domain/entities/delivery_address_entity.dart';
 import '../../features/orders/presentation/pages/order_details_page.dart';
 import '../../features/orders/presentation/viewmodels/order_delivery_viewmodel/order_delivery_cubit.dart';
@@ -42,6 +46,15 @@ abstract final class const AppRoutes(){
             child: const OrderDetailsPage()
           )
         );
+      case Routes.notifications:
+        return _materialPageRoute<void>(
+          BlocProvider<NotificationsCubit>(
+            create: (BuildContext _) => getIt<NotificationsCubit>()..init(),
+            child: const NotificationsPage()
+          )
+        );
+      case Routes.privacyPolicy:
+        return _materialPageRoute<void>(const PrivacyPolicyPage());
       case Routes.directions:
         final DeliveryAddressEntity destination = route.arguments as DeliveryAddressEntity;
         return _materialPageRoute<void>(
@@ -61,6 +74,9 @@ abstract final class const AppRoutes(){
           ),
           BlocProvider<ProfileCubit>(
             create: (BuildContext _) => getIt<ProfileCubit>()..init()
+          ),
+          BlocProvider<UnreadNotificationsCountCubit>(
+            create: (BuildContext _) => getIt<UnreadNotificationsCountCubit>()..refresh()
           ),
           BlocProvider<OrdersStatisticsCubit>(
             create: (BuildContext _) => getIt<OrdersStatisticsCubit>()..init()

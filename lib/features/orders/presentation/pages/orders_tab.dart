@@ -6,6 +6,7 @@ import '../../../../core/constants/numerical_values.dart';
 import '../../../../core/enums/orders_filter.dart';
 import '../../../../core/extensions/safe_bottom_padding.dart';
 import '../../../../core/utils/debouncer.dart';
+import '../../../notifications/presentation/viewmodels/unread_notifications_count_viewmodel/unread_notifications_count_cubit.dart';
 import '../../../profile/presentation/viewmodels/profile_viewmodel/profile_cubit.dart';
 import '../../domain/entities/order_entity.dart';
 import '../viewmodels/orders_statistics_viewmodel/orders_statistics_cubit.dart';
@@ -62,7 +63,8 @@ final class _OrdersTabState extends State<OrdersTab> {
   Future<void> _refresh() => Future.wait<void>(<Future<void>>[
     context.read<OrdersCubit>().refresh(),
     context.read<OrdersStatisticsCubit>().init(),
-    context.read<ProfileCubit>().init()
+    context.read<ProfileCubit>().init(),
+    context.read<UnreadNotificationsCountCubit>().refresh()
   ]);
 
   /// The order's status may have changed there, so the orders and the statistics are re-fetched on coming back.

@@ -9,6 +9,7 @@ import '../../../../core/extensions/date_formatter.dart';
 import '../../../../core/extensions/safe_bottom_padding.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../../../di.dart';
+import '../../../notifications/presentation/viewmodels/unread_notifications_count_viewmodel/unread_notifications_count_cubit.dart';
 import '../../../orders/presentation/widgets/orders_change_listener.dart';
 import '../../../orders/presentation/widgets/rider_header.dart';
 import '../../../profile/presentation/viewmodels/profile_viewmodel/profile_cubit.dart';
@@ -56,7 +57,8 @@ final class const _HomeView({
   Future<void> _refresh(BuildContext context) => Future.wait<void>(<Future<void>>[
     context.read<AccountStatementCubit>().refresh(),
     context.read<CurrentOrdersCubit>().init(),
-    context.read<ProfileCubit>().init()
+    context.read<ProfileCubit>().init(),
+    context.read<UnreadNotificationsCountCubit>().refresh()
   ]);
 
   @override

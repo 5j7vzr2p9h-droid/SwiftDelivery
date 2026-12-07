@@ -4,21 +4,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/numerical_values.dart';
 import '../../../../core/enums/location_access.dart';
 import '../../../../core/extensions/location_access_message.dart';
-import '../../../../core/services/location_service.dart';
 import '../../../../core/utils/text_styles.dart';
-import '../../../../di.dart';
 import '../viewmodels/location_tracking_viewmodel/location_tracking_cubit.dart';
 import '../viewmodels/location_tracking_viewmodel/location_tracking_state.dart';
 
 /// Tells the rider their location isn't being shared, with what turns it back on.
 final class const LocationTrackingBanner({super.key}) extends StatelessWidget {
-
-  void _fix(BuildContext context, LocationAccess access){
-    if(access == .denied)
-      context.read<LocationTrackingCubit>().start();
-    else
-      getIt<LocationService>().openSettings(access);
-  }
 
   @override
   BlocBuilder<LocationTrackingCubit, LocationTrackingState> build(BuildContext context)
@@ -40,7 +31,7 @@ final class const LocationTrackingBanner({super.key}) extends StatelessWidget {
                 )
               ),
               TextButton(
-                onPressed: () => _fix(context, access),
+                onPressed: context.read<LocationTrackingCubit>().fix,
                 child: Text(access.action(context))
               )
             ]

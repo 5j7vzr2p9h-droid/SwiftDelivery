@@ -18,7 +18,6 @@ void main(){
     expect(rider.phone, "01001234567");
     expect(rider.branchName, "فرع المعادي");
     expect(rider.imageUrl, isNull);
-    expect(rider.unreadNotificationsCount, 0);
   });
 
   test("treats a missing or blank phone and branch as unknown", () {

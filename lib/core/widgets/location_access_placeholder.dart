@@ -24,7 +24,7 @@ final class const LocationAccessPlaceholder(
         backgroundColor: AppColors.of(context).highlightContainer,
         radius: 48.0,
         child: Icon(
-          _access == .serviceDisabled ? Icons.location_off_rounded : Icons.location_disabled_rounded,
+          _access == .serviceDisabled || _access == .accuracyDisabled ? Icons.location_off_rounded : Icons.location_disabled_rounded,
           size: 44.0,
           color: AppColors.of(context).onHighlightContainer
         )

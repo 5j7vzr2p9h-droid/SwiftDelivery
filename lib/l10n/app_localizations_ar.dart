@@ -10,6 +10,17 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get contactSupport => 'تواصل مع الدعم';
+
+  @override
+  String appVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
   String get ridersApp => 'تطبيق الطيارين';
 
   @override
@@ -221,7 +232,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'اسمح للتطبيق بالوصول إلى موقعك لتتمكن الإدارة من متابعة توصيلاتك';
 
   @override
+  String get locationAccuracyDisabled =>
+      'دقة الموقع من Google متوقفة، فعّلها لتتمكن الإدارة من متابعة توصيلاتك';
+
+  @override
   String get enableLocation => 'تفعيل الموقع';
+
+  @override
+  String get enableLocationAccuracy => 'تفعيل الدقة';
 
   @override
   String get allowLocationAccess => 'السماح';
@@ -346,4 +364,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountStatement => 'كشف الحساب';
+
+  @override
+  String get markAllAsRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get noNotifications => 'لا توجد إشعارات';
+
+  @override
+  String get noNotificationsDescription =>
+      'ستظهر هنا الطلبات الجديدة المسندة إليك';
 }

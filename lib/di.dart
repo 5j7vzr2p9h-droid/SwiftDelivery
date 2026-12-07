@@ -28,8 +28,13 @@ import 'features/directions/presentation/viewmodels/directions_viewmodel/directi
 import 'features/notifications/data/datasources/notifications_remote_datasource.dart';
 import 'features/notifications/data/repositories/notifications_repository_impl.dart';
 import 'features/notifications/domain/repositories/notifications_repository.dart';
+import 'features/notifications/domain/usecases/get_notifications_usecase.dart';
+import 'features/notifications/domain/usecases/mark_all_notifications_as_read_usecase.dart';
+import 'features/notifications/domain/usecases/mark_notifications_as_read_usecase.dart';
 import 'features/notifications/domain/usecases/register_device_usecase.dart';
+import 'features/notifications/presentation/viewmodels/notifications_viewmodel/notifications_cubit.dart';
 import 'features/notifications/presentation/viewmodels/push_notifications_viewmodel/push_notifications_cubit.dart';
+import 'features/notifications/presentation/viewmodels/unread_notifications_count_viewmodel/unread_notifications_count_cubit.dart';
 import 'features/orders/domain/entities/delivery_address_entity.dart';
 import 'features/tracking/data/datasources/tracking_remote_datasource.dart';
 import 'features/tracking/data/repositories/tracking_repository_impl.dart';
@@ -188,6 +193,11 @@ Future<String?> setupDependencyInjection() async{
   getIt.registerLazySingleton<SendRiderLocationUsecase>(() => SendRiderLocationUsecase(getIt<TrackingRepository>()));
   getIt.registerLazySingleton<GetRouteUsecase>(() => GetRouteUsecase(getIt<DirectionsRepository>()));
   getIt.registerLazySingleton<RegisterDeviceUsecase>(() => RegisterDeviceUsecase(getIt<NotificationsRepository>()));
+  getIt.registerLazySingleton<GetNotificationsUsecase>(() => GetNotificationsUsecase(getIt<NotificationsRepository>()));
+  getIt.registerLazySingleton<MarkNotificationsAsReadUsecase>(() => MarkNotificationsAsReadUsecase(getIt<NotificationsRepository>()));
+  getIt.registerLazySingleton<MarkAllNotificationsAsReadUsecase>(
+    () => MarkAllNotificationsAsReadUsecase(getIt<NotificationsRepository>())
+  );
   getIt.registerLazySingleton<GetAccountStatementUsecase>(() => GetAccountStatementUsecase(getIt<ReportsRepository>()));
 
   // Viewmodels
@@ -198,6 +208,14 @@ Future<String?> setupDependencyInjection() async{
   ));
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginUsecase>()));
   getIt.registerFactory<ProfileCubit>(() => ProfileCubit(getIt<GetProfileUsecase>()));
+  getIt.registerFactory<UnreadNotificationsCountCubit>(
+    () => UnreadNotificationsCountCubit(getIt<GetNotificationsUsecase>())
+  );
+  getIt.registerFactory<NotificationsCubit>(() => NotificationsCubit(
+    getNotificationsUsecase: getIt<GetNotificationsUsecase>(),
+    markNotificationsAsReadUsecase: getIt<MarkNotificationsAsReadUsecase>(),
+    markAllNotificationsAsReadUsecase: getIt<MarkAllNotificationsAsReadUsecase>()
+  ));
   getIt.registerFactory<OrdersCubit>(() => OrdersCubit(getIt<GetOrdersUsecase>()));
   getIt.registerFactory<OrdersStatisticsCubit>(() => OrdersStatisticsCubit(getIt<GetOrdersStatisticsUsecase>()));
   getIt.registerFactory<CurrentOrdersCubit>(() => CurrentOrdersCubit(getIt<GetOrdersUsecase>()));

@@ -98,6 +98,24 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In ar, this message translates to:
+  /// **'سياسة الخصوصية'**
+  String get privacyPolicy;
+
+  /// No description provided for @contactSupport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل مع الدعم'**
+  String get contactSupport;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار {version}'**
+  String appVersion(String version);
+
   /// No description provided for @ridersApp.
   ///
   /// In ar, this message translates to:
@@ -482,11 +500,23 @@ abstract class AppLocalizations {
   /// **'اسمح للتطبيق بالوصول إلى موقعك لتتمكن الإدارة من متابعة توصيلاتك'**
   String get locationPermissionDenied;
 
+  /// No description provided for @locationAccuracyDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقة الموقع من Google متوقفة، فعّلها لتتمكن الإدارة من متابعة توصيلاتك'**
+  String get locationAccuracyDisabled;
+
   /// No description provided for @enableLocation.
   ///
   /// In ar, this message translates to:
   /// **'تفعيل الموقع'**
   String get enableLocation;
+
+  /// No description provided for @enableLocationAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفعيل الدقة'**
+  String get enableLocationAccuracy;
 
   /// No description provided for @allowLocationAccess.
   ///
@@ -715,6 +745,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'كشف الحساب'**
   String get accountStatement;
+
+  /// No description provided for @markAllAsRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل كمقروء'**
+  String get markAllAsRead;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات'**
+  String get noNotifications;
+
+  /// No description provided for @noNotificationsDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستظهر هنا الطلبات الجديدة المسندة إليك'**
+  String get noNotificationsDescription;
 }
 
 class _AppLocalizationsDelegate

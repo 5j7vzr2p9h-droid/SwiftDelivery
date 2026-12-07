@@ -5,6 +5,9 @@ abstract interface class ExternalLauncher {
   /// Whether an app was opened.
   Future<bool> dial(String phone);
 
+  /// Opens a new email to [address] in the mail app. Whether an app was opened.
+  Future<bool> email(String address);
+
   /// Opens the way to the location at [latitude] and [longitude] in Google Maps when they're known,
   /// otherwise to the [address].
   Future<bool> openDirections({
@@ -19,6 +22,10 @@ final class const ExternalLauncherImpl() implements ExternalLauncher{
   @override
   Future<bool> dial(String phone)
   => _launch(Uri(scheme: "tel", path: phone));
+
+  @override
+  Future<bool> email(String address)
+  => _launch(Uri(scheme: "mailto", path: address));
 
   @override
   Future<bool> openDirections({

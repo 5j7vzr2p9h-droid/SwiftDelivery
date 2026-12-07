@@ -18,7 +18,13 @@ abstract final class ApiEndpoints {
     /// Where the rider's location is sent periodically, so the dispatch follows them.
     riderLocation = "location",
     /// Where the device's Firebase Installation ID is registered for the logged in rider's notifications.
-    device = "device";
+    device = "device",
+    /// The rider's notifications, newest first, with their unread count.
+    notifications = "notifications",
+    /// Marks the given notifications of the rider as read.
+    readNotifications = "notifications/read",
+    /// Marks every notification of the rider as read.
+    readAllNotifications = "notifications/read-all";
 
   static String orderDetails(int id) => "$orders/$id";
 

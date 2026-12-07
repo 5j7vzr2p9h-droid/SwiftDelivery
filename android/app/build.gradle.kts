@@ -64,3 +64,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // MainActivity's location settings dialog. The version geolocator_android uses, which isn't exposed to the app.
+    implementation("com.google.android.gms:play-services-location:21.2.0")
+}

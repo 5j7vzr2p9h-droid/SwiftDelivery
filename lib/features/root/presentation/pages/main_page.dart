@@ -7,11 +7,11 @@ import '../../../../core/utils/snack_bar_message.dart';
 import '../../../home/presentation/pages/home_tab.dart';
 import '../../../notifications/presentation/viewmodels/push_notifications_viewmodel/push_notifications_cubit.dart';
 import '../../../notifications/presentation/viewmodels/push_notifications_viewmodel/push_notifications_state.dart';
+import '../../../notifications/presentation/viewmodels/unread_notifications_count_viewmodel/unread_notifications_count_cubit.dart';
 import '../../../orders/presentation/pages/orders_tab.dart';
 import '../../../orders/presentation/viewmodels/orders_statistics_viewmodel/orders_statistics_cubit.dart';
 import '../../../orders/presentation/viewmodels/orders_viewmodel/orders_cubit.dart';
 import '../../../profile/presentation/pages/profile_tab.dart';
-import '../../../profile/presentation/viewmodels/profile_viewmodel/profile_cubit.dart';
 import '../../../reports/presentation/pages/reports_tab.dart';
 import '../../../tracking/presentation/viewmodels/location_tracking_viewmodel/location_tracking_cubit.dart';
 import '../../../tracking/presentation/viewmodels/location_tracking_viewmodel/location_tracking_state.dart';
@@ -72,7 +72,7 @@ final class _MainPageState extends State<MainPage> {
   void _refresh(){
     context.read<OrdersCubit>().refresh();
     context.read<OrdersStatisticsCubit>().init();
-    context.read<ProfileCubit>().init();
+    context.read<UnreadNotificationsCountCubit>().refresh();
   }
 
   /// From any tab, the orders are re-fetched on coming back, since the rider may have changed it there,
@@ -83,8 +83,10 @@ final class _MainPageState extends State<MainPage> {
       _refresh();
   }
 
-  // The rider may be back from the settings where they turned the location on.
+  // The rider may be back from the settings where they turned the location on,
+  // and the notifications that arrived in the background aren't reported to the app.
   void _onResume(){
+    context.read<UnreadNotificationsCountCubit>().refresh();
     final LocationTrackingCubit trackingCubit = context.read<LocationTrackingCubit>();
     if(trackingCubit.state is LocationTrackingUnavailableState)
       trackingCubit.start();

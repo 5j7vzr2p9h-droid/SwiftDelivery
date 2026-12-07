@@ -10,6 +10,17 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get contactSupport => 'Contact support';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
   String get ridersApp => 'Riders App';
 
   @override
@@ -224,7 +235,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow access to your location so dispatch can follow your deliveries';
 
   @override
+  String get locationAccuracyDisabled =>
+      'Google Location Accuracy is off, turn it on so dispatch can follow your deliveries';
+
+  @override
   String get enableLocation => 'Turn on';
+
+  @override
+  String get enableLocationAccuracy => 'Turn on';
 
   @override
   String get allowLocationAccess => 'Allow';
@@ -350,4 +368,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountStatement => 'Account statement';
+
+  @override
+  String get markAllAsRead => 'Mark all as read';
+
+  @override
+  String get noNotifications => 'No notifications';
+
+  @override
+  String get noNotificationsDescription =>
+      'New orders assigned to you will show up here';
 }

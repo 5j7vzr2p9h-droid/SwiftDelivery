@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:white_label_delivery/core/entities/push_notification_entity.dart';
 import 'package:white_label_delivery/core/errors/failures.dart';
 import 'package:white_label_delivery/core/services/push_notifications_service.dart';
+import 'package:white_label_delivery/features/notifications/domain/entities/notifications_page_entity.dart';
+import 'package:white_label_delivery/features/notifications/domain/entities/notifications_read_result_entity.dart';
 import 'package:white_label_delivery/features/notifications/domain/repositories/notifications_repository.dart';
 import 'package:white_label_delivery/features/notifications/domain/usecases/register_device_usecase.dart';
 import 'package:white_label_delivery/features/notifications/presentation/viewmodels/push_notifications_viewmodel/push_notifications_cubit.dart';
@@ -52,6 +54,16 @@ final class _FakeNotificationsRepository implements NotificationsRepository{
     registered.add(fid);
     return fails ? const Left<Failure, Unit>(OfflineFailure()) : const Right<Failure, Unit>(unit);
   }
+
+  @override
+  Future<Either<Failure, NotificationsPageEntity>> getNotifications({required int pageIndex, required int pageSize})
+  => throw UnimplementedError();
+
+  @override
+  Future<Either<Failure, NotificationsReadResultEntity>> markAsRead(List<int> ids) => throw UnimplementedError();
+
+  @override
+  Future<Either<Failure, NotificationsReadResultEntity>> markAllAsRead() => throw UnimplementedError();
 }
 
 const PushNotificationEntity _notification = PushNotificationEntity(title: "طلب جديد", body: null, orderId: 7);

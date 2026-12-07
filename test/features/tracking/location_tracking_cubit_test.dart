@@ -16,6 +16,11 @@ import 'package:white_label_delivery/features/tracking/presentation/viewmodels/l
 final class _FakeLocationService implements LocationService{
   final StreamController<DevicePositionEntity> controller = StreamController<DevicePositionEntity>.broadcast();
   LocationAccess access = .granted;
+  /// What [accessAfter] reports, the real one telling it from the error.
+  LocationAccess? accessAfterFailure;
+  /// Whether the dialog gave the missing access.
+  bool isResolved = true;
+  final List<LocationAccess> resolved = <LocationAccess>[];
 
   @override
   Future<LocationAccess> requestAccess() async => access;
@@ -24,13 +29,21 @@ final class _FakeLocationService implements LocationService{
   Future<LocationAccess> checkAccess() async => access;
 
   @override
+  Future<LocationAccess> accessAfter(Object error) async => accessAfterFailure ?? access;
+
+  @override
   Stream<DevicePositionEntity> get positions => controller.stream;
 
   @override
   DevicePositionEntity? get lastPosition => null;
 
   @override
-  Future<bool> openSettings(LocationAccess access) async => true;
+  Future<bool> resolve(LocationAccess access) async{
+    resolved.add(access);
+    if(isResolved)
+      this.access = .granted;
+    return isResolved;
+  }
 }
 
 final class _FakeTrackingRepository implements TrackingRepository{
@@ -99,6 +112,29 @@ void main(){
     locationService.access = .serviceDisabled;
     locationService.controller.addError(Exception());
     await pumpEventQueue();
+    expect((cubit.state as LocationTrackingUnavailableState).access, LocationAccess.serviceDisabled);
+  });
+
+  test("tells Google Location Accuracy apart from the location being off", () async{
+    await cubit.start();
+    locationService.accessAfterFailure = .accuracyDisabled;
+    locationService.controller.addError(Exception());
+    await pumpEventQueue();
+    expect((cubit.state as LocationTrackingUnavailableState).access, LocationAccess.accuracyDisabled);
+  });
+
+  test("starts again once the dialog turned the location on", () async{
+    locationService.access = .serviceDisabled;
+    await cubit.start();
+    await cubit.fix();
+    expect(locationService.resolved, <LocationAccess>[.serviceDisabled]);
+    expect(cubit.state, isA<LocationTrackingActiveState>());
+  });
+
+  test("keeps waiting when the rider declined the dialog", () async{
+    locationService..access = .serviceDisabled..isResolved = false;
+    await cubit.start();
+    await cubit.fix();
     expect((cubit.state as LocationTrackingUnavailableState).access, LocationAccess.serviceDisabled);
   });
 }

@@ -9,10 +9,12 @@ import '../../../../core/widgets/failure_place_holder.dart';
 import '../../domain/entities/rider_entity.dart';
 import '../viewmodels/profile_viewmodel/profile_cubit.dart';
 import '../viewmodels/profile_viewmodel/profile_state.dart';
+import '../widgets/account_menu.dart';
+import '../widgets/app_version_label.dart';
 import '../widgets/logout_button.dart';
 import '../widgets/rider_profile_card.dart';
 
-/// The rider's own data, and the way out of the app.
+/// The rider's own data, the app's other pages, and the way out of the app.
 final class const ProfileTab({super.key}) extends StatelessWidget {
 
   @override
@@ -43,9 +45,13 @@ final class const ProfileTab({super.key}) extends StatelessWidget {
               )
             }
           ),
+          const SizedBox(height: defaultItemsSeparator),
+          // Outside the builder, as the rest, so they're there even when the profile doesn't load.
+          const AccountMenu(),
           const SizedBox(height: 24.0),
-          // Outside the builder, so the rider can log out even when the profile doesn't load.
-          const LogoutButton()
+          const LogoutButton(),
+          const SizedBox(height: defaultItemsSeparator),
+          const AppVersionLabel()
         ]
       )
     )

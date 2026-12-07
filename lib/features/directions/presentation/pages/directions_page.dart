@@ -74,13 +74,12 @@ final class _DirectionsPageState extends State<DirectionsPage> {
     context.read<DirectionsCubit>().onRiderMoved(position.point);
   }
 
-  Future<void> _onPositionsFailed(Object _) async{
+  Future<void> _onPositionsFailed(Object error) async{
     await _positionSubscription?.cancel();
     _positionSubscription = null;
-    final LocationAccess access = await _locationService.checkAccess();
-    // Still granted means the device couldn't locate itself, mostly with the location being turned off meanwhile.
+    final LocationAccess access = await _locationService.accessAfter(error);
     if(mounted)
-      _access.value = access == .granted ? .serviceDisabled : access;
+      _access.value = access;
   }
 
   void _onResume(){
@@ -88,11 +87,9 @@ final class _DirectionsPageState extends State<DirectionsPage> {
       _followRider();
   }
 
-  void _fixAccess(LocationAccess access){
-    if(access == .denied)
+  Future<void> _fixAccess(LocationAccess access) async{
+    if(await _locationService.resolve(access) && mounted)
       _followRider();
-    else
-      _locationService.openSettings(access);
   }
 
   @override

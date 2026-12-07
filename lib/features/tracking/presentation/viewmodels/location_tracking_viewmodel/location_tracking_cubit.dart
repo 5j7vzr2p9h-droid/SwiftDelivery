@@ -54,12 +54,18 @@ final class LocationTrackingCubit extends Cubit<LocationTrackingState>{
       _sendLatestPosition();
   }
 
-  Future<void> _onPositionsFailed(Object _) async{
+  Future<void> _onPositionsFailed(Object error) async{
     _stop();
-    final LocationAccess access = await _locationService.checkAccess();
-    if(isClosed) return;
-    // Still granted means the device couldn't locate itself, mostly with the location being turned off meanwhile.
-    emit(LocationTrackingUnavailableState(access == .granted ? .serviceDisabled : access));
+    final LocationAccess access = await _locationService.accessAfter(error);
+    if(!isClosed)
+      emit(LocationTrackingUnavailableState(access));
+  }
+
+  /// Gives the missing access from the [LocationTrackingUnavailableState], then starts again when it can.
+  Future<void> fix() async{
+    if(state case LocationTrackingUnavailableState(:final LocationAccess access)
+      when await _locationService.resolve(access) && !isClosed)
+      await start();
   }
 
   Future<void> _sendLatestPosition() async{

@@ -1,5 +1,8 @@
 {
   "@@locale": "en",
+  "privacyPolicy": "Privacy policy",
+  "contactSupport": "Contact support",
+  "appVersion": "Version {version}",
   "ridersApp": "Riders App",
   "login": "Login",
   "loginSubtitle": "Enter your account details to continue",
@@ -88,7 +91,9 @@
   "openInGoogleMaps": "Open in Google Maps",
   "locationServiceDisabled": "Location is turned off, turn it on so dispatch can follow your deliveries",
   "locationPermissionDenied": "Allow access to your location so dispatch can follow your deliveries",
+  "locationAccuracyDisabled": "Google Location Accuracy is off, turn it on so dispatch can follow your deliveries",
   "enableLocation": "Turn on",
+  "enableLocationAccuracy": "Turn on",
   "allowLocationAccess": "Allow",
   "openSettings": "Settings",
   "locationSharingNotification": "Your location is shared with dispatch while you work",
@@ -133,5 +138,8 @@
   "noStatementRecords": "Nothing in this period",
   "orderWithNumber": "Order #{number}",
   "settlement": "Settlement",
-  "accountStatement": "Account statement"
+  "accountStatement": "Account statement",
+  "markAllAsRead": "Mark all as read",
+  "noNotifications": "No notifications",
+  "noNotificationsDescription": "New orders assigned to you will show up here"
 }
