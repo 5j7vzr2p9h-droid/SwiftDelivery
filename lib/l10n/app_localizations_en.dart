@@ -282,6 +282,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get amountToCollect => 'To collect';
 
   @override
+  String get amountCollected => 'Collected';
+
+  @override
   String collectedAmount(String amount) {
     return '$amount collected';
   }

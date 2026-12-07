@@ -4,6 +4,7 @@ import '../../../../config/theming/app_colors.dart';
 import '../../../../core/constants/numerical_values.dart';
 import '../../../../core/extensions/amount_formatter.dart';
 import '../../../../core/extensions/context_l10n.dart';
+import '../../../../core/utils/app_icons.dart';
 import '../../../../core/widgets/figure_tile.dart';
 import '../../domain/entities/account_statement_entity.dart';
 
@@ -19,19 +20,19 @@ final class const StatementSummary(final AccountStatementEntity _statement, {sup
       children: <Widget>[
         _TilesRow(<Widget>[
           FigureTile(
-            icon: Icons.list_alt_rounded,
+            icon: AppIcons.clipboardList,
             iconColor: primary,
             value: "${_statement.orders.length}",
             label: context.l10n.totalOrders
           ),
           FigureTile(
-            icon: Icons.check_box,
+            icon: AppIcons.clipboardCheck,
             iconColor: AppColors.of(context).success!,
             value: "${_statement.deliveredCount}",
             label: context.l10n.delivered
           ),
           FigureTile(
-            icon: Icons.cancel_outlined,
+            icon: AppIcons.timesCircle,
             iconColor: Theme.of(context).colorScheme.error,
             value: "${_statement.notDeliveredCount}",
             label: context.l10n.notDelivered
@@ -39,13 +40,13 @@ final class const StatementSummary(final AccountStatementEntity _statement, {sup
         ]),
         _TilesRow(<Widget>[
           FigureTile(
-            icon: Icons.payments_outlined,
+            icon: AppIcons.moneyBillWave,
             iconColor: AppColors.of(context).success!,
             value: amount(_statement.collectedAmount),
             label: context.l10n.collectedTotal
           ),
           FigureTile(
-            icon: Icons.account_balance_outlined,
+            icon: AppIcons.handHoldingUsd,
             iconColor: primary,
             value: amount(_statement.settledAmount),
             label: context.l10n.settledTotal
@@ -53,13 +54,13 @@ final class const StatementSummary(final AccountStatementEntity _statement, {sup
         ]),
         _TilesRow(<Widget>[
           FigureTile(
-            icon: Icons.account_balance_wallet_outlined,
+            icon: AppIcons.wallet,
             iconColor: primary,
             value: amount(_statement.balance),
             label: context.l10n.balanceToSettle
           ),
           FigureTile(
-            icon: Icons.delivery_dining_rounded,
+            icon: AppIcons.motorcycle,
             iconColor: primary,
             value: amount(_statement.deliveryFees),
             label: context.l10n.deliveryFee

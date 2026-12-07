@@ -34,7 +34,7 @@ final class const OrderDetailsPage({super.key}) extends StatelessWidget {
     switch(state){
       case MarkAsDeliveredSuccessState(:final DeliveryResultEntity result):
         final OrderDetailsCubit orderDetailsCubit = context.read<OrderDetailsCubit>()
-          ..onStatusChanged(.delivered);
+          ..onDelivered(result.collectedAmount);
         if(orderDetailsCubit.state case OrderDetailsGetSuccessState(:final OrderDetailsEntity order)){
           final bool isBackToOrders = await DeliveredSuccessDialog.show(
             context,

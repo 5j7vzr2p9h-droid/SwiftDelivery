@@ -43,10 +43,13 @@ final class OrderDetailsCubit extends Cubit<OrderDetailsState>{
     );
   }
 
-  /// Shows the [status] the order was just moved to, without re-fetching it.
-  void onStatusChanged(OrderStatus status){
+  /// Shows the order as just delivered, with the [collectedAmount] taken off what's due, without re-fetching it.
+  void onDelivered(double collectedAmount){
     if(state case OrderDetailsGetSuccessState(:final OrderDetailsEntity order))
-      emit(OrderDetailsGetSuccessState(order.copyWith(status: status)));
+      emit(OrderDetailsGetSuccessState(order.copyWith(
+        status: OrderStatus.delivered,
+        amountDue: (order.amountDue - collectedAmount).clamp(0.0, order.amountDue)
+      )));
   }
 
   /// Shows the [order] as the backend answered after it was moved along, without re-fetching it.

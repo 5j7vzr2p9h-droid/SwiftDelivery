@@ -106,6 +106,7 @@
   "tax": "Tax",
   "serviceFee": "Service",
   "amountToCollect": "To collect",
+  "amountCollected": "Collected",
   "collectedAmount": "{amount} collected",
   "@collectedAmount": {
     "placeholders": {

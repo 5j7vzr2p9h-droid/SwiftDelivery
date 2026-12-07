@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/numerical_values.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/extensions/context_l10n.dart';
+import '../../../../core/utils/app_icons.dart';
 import '../../../../core/widgets/empty_data_placeholder.dart';
 import '../../../../core/widgets/inline_failure.dart';
 import '../../../orders/domain/entities/order_entity.dart';
@@ -33,7 +34,7 @@ final class const CurrentOrdersList({
       CurrentOrdersGetSuccessState(:final List<OrderEntity> orders) when orders.isEmpty => Padding(
         padding: const EdgeInsets.symmetric(vertical: 24.0),
         child: EmptyDataPlaceholder(
-          iconData: Icons.inventory_2_outlined,
+          iconData: AppIcons.box,
           title: context.l10n.noOrders,
           description: context.l10n.noActiveOrdersDescription
         )

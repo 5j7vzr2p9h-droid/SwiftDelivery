@@ -4,6 +4,7 @@ import '../../../../config/theming/app_colors.dart';
 import '../../../../core/extensions/amount_formatter.dart';
 import '../../../../core/extensions/context_l10n.dart';
 import '../../../../core/extensions/date_formatter.dart';
+import '../../../../core/utils/app_icons.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../domain/entities/statement_transaction_entity.dart';
@@ -34,7 +35,7 @@ final class const StatementTransactionTile(
             radius: 20.0,
             backgroundColor: color.withValues(alpha: 0.12),
             child: Icon(
-              _isSettlement ? Icons.account_balance_outlined : Icons.payments_outlined,
+              _isSettlement ? AppIcons.handHoldingUsd : AppIcons.moneyBillWave,
               size: 20.0,
               color: color
             )

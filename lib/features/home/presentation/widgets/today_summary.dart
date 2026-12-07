@@ -6,6 +6,7 @@ import '../../../../core/constants/numerical_values.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/extensions/amount_formatter.dart';
 import '../../../../core/extensions/context_l10n.dart';
+import '../../../../core/utils/app_icons.dart';
 import '../../../../core/widgets/figure_tile.dart';
 import '../../../../core/widgets/inline_failure.dart';
 import '../../../reports/domain/entities/account_statement_entity.dart';
@@ -35,7 +36,7 @@ final class const TodaySummary({super.key}) extends StatelessWidget {
           children: <Widget>[
             Expanded(
               child: FigureTile(
-                icon: Icons.check_box,
+                icon: AppIcons.clipboardCheck,
                 iconColor: AppColors.of(context).success!,
                 value: statement?.deliveredCount.toString(),
                 label: context.l10n.delivered
@@ -43,7 +44,7 @@ final class const TodaySummary({super.key}) extends StatelessWidget {
             ),
             Expanded(
               child: FigureTile(
-                icon: Icons.payments_outlined,
+                icon: AppIcons.moneyBillWave,
                 iconColor: AppColors.of(context).success!,
                 value: amount(statement?.collectedAmount),
                 label: context.l10n.collectedTotal
@@ -51,7 +52,7 @@ final class const TodaySummary({super.key}) extends StatelessWidget {
             ),
             Expanded(
               child: FigureTile(
-                icon: Icons.account_balance_wallet_outlined,
+                icon: AppIcons.wallet,
                 iconColor: Theme.of(context).colorScheme.primary,
                 value: amount(statement?.balance),
                 label: context.l10n.balanceToSettle

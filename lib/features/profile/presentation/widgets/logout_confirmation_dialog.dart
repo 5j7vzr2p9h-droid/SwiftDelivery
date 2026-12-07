@@ -56,7 +56,7 @@ final class const LogoutConfirmationDialog._() extends StatelessWidget {
                       backgroundColor: colorScheme.error,
                       foregroundColor: colorScheme.onError
                     ),
-                    child: Text(context.l10n.logout)
+                    child: FittedBox(child: Text(context.l10n.logout))
                   )
                 )
               ]

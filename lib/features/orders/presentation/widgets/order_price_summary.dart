@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../config/theming/app_colors.dart';
 import '../../../../core/constants/numerical_values.dart';
+import '../../../../core/enums/order_status.dart';
 import '../../../../core/extensions/amount_formatter.dart';
 import '../../../../core/extensions/context_l10n.dart';
 import '../../../../core/utils/text_styles.dart';
@@ -36,7 +37,12 @@ final class const OrderPriceSummary(final OrderDetailsEntity _order, {super.key}
           color: AppColors.of(context).highlightContainer!,
           child: Padding(
             padding: const EdgeInsets.all(defaultItemsSeparator),
-            child: _PriceRow(
+            // Once delivered there's nothing left to collect, so it shows what was.
+            child: _order.status == OrderStatus.delivered ? _PriceRow(
+              label: context.l10n.amountCollected,
+              amount: _order.paidAmount,
+              style: TextStyles.font20Weight700.copyWith(color: AppColors.of(context).onHighlightContainer)
+            ) : _PriceRow(
               label: context.l10n.amountToCollect,
               amount: _order.amountDue,
               style: TextStyles.font20Weight700.copyWith(color: AppColors.of(context).onHighlightContainer)

@@ -21,4 +21,8 @@ class const OrderEntity({
   required final String? stateHint,
   /// The customer's note, e.g. which floor.
   required final String? note
-});
+}){
+
+  /// What's been paid of the [total] so far, all of it once it's delivered.
+  double get paidAmount => (total - amountDue).clamp(0.0, total);
+}

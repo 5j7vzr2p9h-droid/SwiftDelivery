@@ -590,6 +590,12 @@ abstract class AppLocalizations {
   /// **'المطلوب تحصيله'**
   String get amountToCollect;
 
+  /// No description provided for @amountCollected.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحصيل'**
+  String get amountCollected;
+
   /// No description provided for @collectedAmount.
   ///
   /// In ar, this message translates to:

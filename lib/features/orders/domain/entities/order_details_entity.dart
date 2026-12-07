@@ -44,7 +44,7 @@ class const OrderDetailsEntity({
     serviceFee: serviceFee
   );
 
-  OrderDetailsEntity copyWith({OrderStatus? status})
+  OrderDetailsEntity copyWith({OrderStatus? status, double? amountDue})
   => withOrder(OrderEntity(
     id: id,
     number: number,
@@ -53,7 +53,7 @@ class const OrderDetailsEntity({
     customerPhone: customerPhone,
     address: address,
     total: total,
-    amountDue: amountDue,
+    amountDue: amountDue ?? this.amountDue,
     deliveryFee: deliveryFee,
     // An order that ended can't be delivered anymore.
     canDeliver: canDeliver && (status?.isActive ?? true),

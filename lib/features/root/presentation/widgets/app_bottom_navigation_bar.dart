@@ -30,10 +30,10 @@ final class const AppBottomNavigationBar(
               Expanded(
                 child: _NavigationItem(
                   icon: switch(tab){
-                    .home => Icons.home_outlined,
+                    .home => AppIcons.home,
                     .orders => AppIcons.box,
-                    .reports => Icons.bar_chart_rounded,
-                    .account => Icons.person_outline_rounded
+                    .reports => AppIcons.chartPie,
+                    .account => AppIcons.user
                   },
                   label: switch(tab){
                     .home => context.l10n.home,

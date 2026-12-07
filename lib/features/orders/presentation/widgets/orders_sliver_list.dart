@@ -5,6 +5,7 @@ import '../../../../core/constants/numerical_values.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/extensions/context_l10n.dart';
 import '../../../../core/extensions/failure_message.dart';
+import '../../../../core/utils/app_icons.dart';
 import '../../../../core/utils/snack_bar_message.dart';
 import '../../../../core/widgets/empty_data_placeholder.dart';
 import '../../../../core/widgets/failure_place_holder.dart';
@@ -48,7 +49,7 @@ final class const OrdersSliverList({
         hasScrollBody: false,
         child: Center(
           child: EmptyDataPlaceholder(
-            iconData: state.searchQuery.isEmpty ? Icons.inventory_2_outlined : Icons.search_off_rounded,
+            iconData: state.searchQuery.isEmpty ? AppIcons.box : Icons.search_off_rounded,
             title: state.searchQuery.isEmpty ? context.l10n.noOrders : context.l10n.noSearchResults,
             description: state.searchQuery.isNotEmpty ? null : switch(state.filter){
               .active => context.l10n.noActiveOrdersDescription,

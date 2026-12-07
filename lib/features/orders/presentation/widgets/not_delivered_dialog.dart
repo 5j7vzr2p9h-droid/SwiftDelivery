@@ -5,6 +5,7 @@ import '../../../../config/theming/app_colors.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/extensions/context_l10n.dart';
 import '../../../../core/extensions/failure_message.dart';
+import '../../../../core/utils/app_icons.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../../../di.dart';
 import '../../domain/entities/not_delivered_reason_entity.dart';
@@ -165,7 +166,7 @@ final class const _NotDeliveredIcon() extends StatelessWidget {
         dimension: 72.0,
         child: Stack(
           children: <Widget>[
-            Icon(Icons.inventory_2_outlined, size: 64.0, color: error),
+            Icon(AppIcons.box, size: 64.0, color: error),
             PositionedDirectional(
               bottom: 0.0,
               end: 0.0,

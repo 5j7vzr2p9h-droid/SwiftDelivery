@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../config/theming/app_colors.dart';
 import '../../../../core/extensions/context_l10n.dart';
 import '../../../../core/extensions/date_formatter.dart';
+import '../../../../core/utils/app_icons.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../domain/entities/notification_entity.dart';
@@ -30,7 +31,7 @@ final class const NotificationTile(
             radius: 20.0,
             backgroundColor: isUnread ? AppColors.of(context).highlightContainer : AppColors.of(context).mutedContainer,
             child: Icon(
-              _notification.orderId == null ? Icons.notifications_none_rounded : Icons.delivery_dining_outlined,
+              _notification.orderId == null ? Icons.notifications_none_rounded : AppIcons.box,
               size: 22.0,
               color: isUnread ? AppColors.of(context).onHighlightContainer : subtitleColor
             )

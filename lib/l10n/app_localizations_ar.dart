@@ -279,6 +279,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get amountToCollect => 'المطلوب تحصيله';
 
   @override
+  String get amountCollected => 'تم تحصيل';
+
+  @override
   String collectedAmount(String amount) {
     return 'تم تحصيل $amount';
   }

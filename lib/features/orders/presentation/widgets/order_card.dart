@@ -4,6 +4,7 @@ import '../../../../config/theming/app_colors.dart';
 import '../../../../core/enums/order_status.dart';
 import '../../../../core/extensions/amount_formatter.dart';
 import '../../../../core/extensions/context_l10n.dart';
+import '../../../../core/utils/app_icons.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../domain/entities/order_entity.dart';
@@ -64,7 +65,7 @@ final class const OrderCard({
                   ]
                 ),
                 _IconLabel(
-                  icon: Icons.inventory_2_outlined,
+                  icon: AppIcons.moneyBillWave,
                   iconColor: subtitleColor,
                   label: context.l10n.amountWithCurrency(_order.total.formatted)
                 )

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../config/theming/app_colors.dart';
 import '../../../../core/constants/numerical_values.dart';
 import '../../../../core/extensions/context_l10n.dart';
+import '../../../../core/utils/app_icons.dart';
 import '../../../../core/utils/text_styles.dart';
 import '../../domain/entities/orders_statistics_entity.dart';
 import '../viewmodels/orders_statistics_viewmodel/orders_statistics_cubit.dart';
@@ -28,7 +29,7 @@ final class const OrdersStatisticsRow({super.key}) extends StatelessWidget {
             Expanded(
               child: _StatisticCard(
                 icon: Icon(
-                  Icons.list_alt_rounded,
+                  AppIcons.clipboardList,
                   color: Theme.of(context).colorScheme.primary,
                 ),
                 value: statistics?.totalCount,
@@ -38,7 +39,7 @@ final class const OrdersStatisticsRow({super.key}) extends StatelessWidget {
             Expanded(
               child: _StatisticCard(
                 icon: Icon(
-                  Icons.local_shipping_outlined,
+                  AppIcons.shippingFast,
                   color: Theme.of(context).colorScheme.primary,
                 ),
                 value: statistics?.inDeliveryCount,
@@ -48,7 +49,7 @@ final class const OrdersStatisticsRow({super.key}) extends StatelessWidget {
             Expanded(
               child: _StatisticCard(
                 icon: Icon(
-                  Icons.check_box,
+                  AppIcons.clipboardCheck,
                   color: AppColors.of(context).success!,
                 ),
                 value: statistics?.deliveredCount,

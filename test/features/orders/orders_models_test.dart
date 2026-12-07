@@ -111,6 +111,19 @@ void main(){
     expect(updated.copyWith(status: OrderStatus.delivered).canDeliver, isFalse);
   });
 
+  test("what's paid of an order is its total less what's still due", () {
+    final OrderDetailsModel details = OrderDetailsModel.fromJson(<String, dynamic>{
+      ..._driverOrder(<String, dynamic>{"total": 315, "amountDue": 300}),
+      "subtotal": 270
+    });
+
+    expect(details.paidAmount, 15.0);
+    // Once delivered nothing is due anymore, so all of it is paid.
+    final OrderDetailsEntity delivered = details.copyWith(status: OrderStatus.delivered, amountDue: 0);
+    expect(delivered.amountDue, 0.0);
+    expect(delivered.paidAmount, 315.0);
+  });
+
   test("reads the statistics and the not delivered reasons", () {
     final OrdersStatisticsModel statistics = OrdersStatisticsModel.fromJson(<String, dynamic>{
       "totalOrders": 10,
