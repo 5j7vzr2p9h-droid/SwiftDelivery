@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية | Swift Delivery</title>
+<meta name="description" content="Privacy Policy for the Swift Delivery driver app (com.swiftdelivery.driver) / سياسة الخصوصية لتطبيق Swift Delivery للسائقين">
+<style>
+  :root{
+    --brand:#FFC20E;
+    --ink:#1B1B1F;
+    --muted:#5b5b63;
+    --line:#e6e6ea;
+    --bg:#ffffff;
+    --soft:#fafafa;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Naskh Arabic","Segoe UI Arabic",Arial,sans-serif;
+    line-height:1.75;
+    font-size:16px;
+  }
+  .topbar{height:6px;background:var(--brand)}
+  header.site{
+    max-width:820px;margin:0 auto;padding:28px 20px 8px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:44px;height:44px;border-radius:12px;background:var(--brand);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:var(--ink);font-size:20px;letter-spacing:-.5px;
+  }
+  .brand-name{font-weight:800;font-size:18px;letter-spacing:.2px}
+  .brand-sub{font-size:13px;color:var(--muted);margin-top:-4px}
+  .switch{display:flex;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .switch button{
+    border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;
+    padding:6px 14px;border-radius:999px;cursor:pointer;
+  }
+  .switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  main{max-width:820px;margin:0 auto;padding:12px 20px 64px}
+  h1{font-size:28px;line-height:1.35;margin:18px 0 6px;letter-spacing:-.3px}
+  .updated{color:var(--muted);font-size:13.5px;margin:0 0 26px}
+  .lead{font-size:16.5px;margin:0 0 26px}
+  section.block{
+    border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 14px;background:#fff;
+  }
+  section.block h2{font-size:17px;margin:0 0 8px;letter-spacing:-.2px}
+  section.block h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:24px;height:24px;border-radius:8px;background:var(--brand);
+    font-size:13px;font-weight:800;margin-inline-end:8px;vertical-align:1px;
+  }
+  section.block p{margin:0 0 10px}
+  section.block p:last-child{margin-bottom:0}
+  ul{margin:6px 0 10px;padding-inline-start:20px}
+  li{margin:0 0 6px}
+  .kv{font-weight:700}
+  a{color:#0b57d0;text-decoration:none;border-bottom:1px solid rgba(11,87,208,.25)}
+  a:hover{border-bottom-color:#0b57d0}
+  .contact{
+    border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--soft);
+  }
+  .contact .big{font-size:18px;font-weight:800;direction:ltr;unicode-bidi:embed}
+  footer{max-width:820px;margin:0 auto;padding:0 20px 48px;color:var(--muted);font-size:12.5px}
+  [hidden]{display:none !important}
+  @media (max-width:520px){
+    h1{font-size:23px}
+    section.block{padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<header class="site">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="brand-name">Swift Delivery</div>
+      <div class="brand-sub" id="sub-ar">تطبيق السائقين · سياسة الخصوصية</div>
+      <div class="brand-sub" id="sub-en" hidden>Driver app · Privacy Policy</div>
+    </div>
+  </div>
+  <div class="switch" role="group" aria-label="Language">
+    <button type="button" id="btn-ar" aria-pressed="true" onclick="setLang('ar')">العربية</button>
+    <button type="button" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= ARABIC ================= -->
+  <div id="doc-ar">
+    <h1>سياسة الخصوصية</h1>
+    <p class="updated">آخر تحديث: 7 ديسمبر 2026</p>
+
+    <p class="lead">
+      توضح هذه السياسة ما نجمعه من بيانات عند استخدامك تطبيق <strong>Swift Delivery</strong> للسائقين
+      (حزمة التطبيق <span dir="ltr">com.swiftdelivery.driver</span>)، ولماذا نجمعه، وكيف نستخدمه ونحميه،
+      وما هي حقوقك. باستخدامك التطبيق فإنك توافق على الممارسات الموضحة هنا.
+    </p>
+
+    <section class="block">
+      <h2><span class="num">1</span>من نحن</h2>
+      <p>
+        تطبيق Swift Delivery هو تطبيق مخصص لسائقي التوصيل العاملين مع خدمة Swift Delivery، ويُستخدم لاستلام
+        التوصيلات وإرشادك إلى العملاء ومتابعة حالة كل توصيل. الجهة المسؤولة عن معالجة البيانات الموضحة في هذه
+        السياسة هي فريق Swift Delivery المشغّل للتطبيق.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">2</span>البيانات التي نجمعها</h2>
+      <ul>
+        <li><span class="kv">بيانات الحساب:</span> الاسم، رقم الهاتف، بيانات الدخول، وأي بيانات تسجيل أخرى تُطلب منك مثل بيانات المركبة. كلمة المرور تُخزَّن بصورة مشفّرة على الخادم ولا يمكن لأحد الاطلاع عليها.</li>
+        <li><span class="kv">الموقع الجغرافي:</span> موقعك الدقيق (GPS) وموقعك التقريبي. نجمع الموقع أثناء استخدامك التطبيق، ويستمر التتبع أثناء وجود توصيل قائم أو نوبة عمل حتى لو كان التطبيق في الخلفية أو الشاشة مقفلة، لأن الإدارة تحتاج متابعة التوصيلات وإرشادك إلى العميل.</li>
+        <li><span class="kv">بيانات التوصيلات:</span> الطلبات المسندة إليك، وعناوين العملاء، وأرقام هواتف العملاء عند الحاجة للتواصل معهم، وحالة كل توصيل ووقته.</li>
+        <li><span class="kv">بيانات الأرباح:</span> سجلات التوصيلات والأرباح والتسويات والمدفوعات المرتبطة بعملك.</li>
+        <li><span class="kv">بيانات الجهاز والتشغيل:</span> نوع الجهاز ونظام تشغيله، وإصدار التطبيق، وعنوان IP، ومعرّف تثبيت Firebase ورمز الإشعارات اللازمة لإرسال إشعارات الطلبات، وسجلات الأعطال والأخطاء.</li>
+      </ul>
+      <p>
+        لا يطلب التطبيق الوصول إلى جهات الاتصال أو الكاميرا أو الميكروفون أو صور الجهاز، ولا يجمع أيًّا منها.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">3</span>كيف نستخدم البيانات</h2>
+      <ul>
+        <li>تشغيل التطبيق وتقديم خدمة التوصيل لك.</li>
+        <li>إسناد التوصيلات إليك ومتابعتها، وإرشادك إلى موقع العميل.</li>
+        <li>إرسال إشعارات الطلبات والتحديثات المهمة.</li>
+        <li>حساب أرباحك وتسوياتك وعرضها لك.</li>
+        <li>تقديم الدعم الفني ومعالجة المشكلات.</li>
+        <li>تأمين الخدمة ومنع إساءة الاستخدام والاحتيال.</li>
+        <li>الالتزام بالمتطلبات القانونية والتنظيمية.</li>
+      </ul>
+      <p>لا نستخدم بياناتك في إعلانات، ولا نبيعها.</p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">4</span>مشاركة البيانات</h2>
+      <ul>
+        <li><span class="kv">مع إدارة Swift Delivery:</span> بيانات حسابك وموقعك وحالة توصيلاتك، لمتابعة العمل وإسناد الطلبات.</li>
+        <li><span class="kv">مع العميل:</span> اسمك ورقم هاتفك وموقعك أثناء التوصيل القائم فقط، حتى يتمكن من استلام طلبه.</li>
+        <li><span class="kv">مع مزودي الخدمات التقنية:</span> خدمات Google (Firebase للإشعارات والبنية التحتية، وخرائط Google للملاحة) لتشغيل التطبيق فقط، وفق شروطهم وسياساتهم.</li>
+        <li><span class="kv">مع الجهات المختصة:</span> عند وجود التزام قانوني أو طلب رسمي، أو لحماية حقوقنا وسلامة المستخدمين.</li>
+      </ul>
+      <p>لا نبيع بياناتك الشخصية ولا نشاركها مع أي طرف لأغراض تسويقية.</p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">5</span>مدة الاحتفاظ بالبيانات</h2>
+      <p>
+        نحتفظ ببياناتك طالما حسابك نشط أو طالما كان ذلك لازمًا لتقديم الخدمة. نحتفظ بسجلات التوصيلات والمدفوعات
+        للمدة التي يفرضها القانون أو التي تلزمنا لأغراض محاسبية، ثم نحذفها أو نجعلها غير مرتبطة بك.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">6</span>أمان البيانات</h2>
+      <p>
+        نستخدم اتصالات مشفّرة (HTTPS/TLS) لنقل البيانات، ونخزّن كلمات المرور بصورة مشفّرة، ونقصر الوصول إلى
+        البيانات على من يحتاجها لأداء عمله. ومع ذلك، لا يمكن ضمان أمان أي نظام بنسبة مئة بالمئة.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">7</span>حقوقك</h2>
+      <p>يمكنك في أي وقت أن تطلب:</p>
+      <ul>
+        <li>معرفة البيانات التي نحتفظ بها عنك والحصول على نسخة منها.</li>
+        <li>تصحيح أي بيانات غير صحيحة.</li>
+        <li>حذف حسابك وبياناتك الشخصية.</li>
+        <li>إيقاف تتبع الموقع بإيقاف التطبيق أو تسجيل الخروج، مع العلم أن ذلك قد يمنع استلام التوصيلات.</li>
+      </ul>
+      <p>
+        لتنفيذ أي من هذه الطلبات، تواصل معنا عبر بيانات التواصل أدناه. نستجيب عادة خلال 30 يومًا. قد نحتفظ ببعض
+        السجلات إذا كان القانون يلزمنا بذلك.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">8</span>الأطفال</h2>
+      <p>
+        التطبيق مخصص للسائقين العاملين مع الخدمة ولا يستهدف الأطفال، ولا نجمع بيانات عنهم عن قصد. إذا اكتشفنا
+        وجود بيانات كهذه سنحذفها.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">9</span>تغييرات على هذه السياسة</h2>
+      <p>
+        قد نحدّث هذه السياسة من وقت لآخر. ننشر النسخة الجديدة على هذه الصفحة مع تاريخ آخر تحديث، والتغييرات
+        الجوهرية نبلغك بها داخل التطبيق.
+      </p>
+    </section>
+
+    <section class="block contact">
+      <h2><span class="num">10</span>التواصل معنا</h2>
+      <p>لأي سؤال عن الخصوصية أو لطلب الوصول إلى بياناتك أو حذف حسابك:</p>
+      <p class="big"><a href="https://wa.me/201117964285">+20 111 796 4285</a> <span style="font-weight:400;font-size:14px;color:var(--muted)">(واتساب)</span></p>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px">
+        يمكنك أيضًا فتح مشكلة على صفحة التطبيق:
+        <a href="https://github.com/5j7vzr2p9h-droid/SwiftDelivery/issues">github.com/5j7vzr2p9h-droid/SwiftDelivery/issues</a>
+      </p>
+    </section>
+  </div>
+
+  <!-- ================= ENGLISH ================= -->
+  <div id="doc-en" dir="ltr" hidden>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 7 December 2026</p>
+
+    <p class="lead">
+      This policy explains what data the <strong>Swift Delivery</strong> driver app
+      (<span dir="ltr">com.swiftdelivery.driver</span>) collects, why we collect it, how we use and protect it,
+      and what rights you have. By using the app you agree to the practices described here.
+    </p>
+
+    <section class="block">
+      <h2><span class="num">1</span>Who we are</h2>
+      <p>
+        Swift Delivery is an app for delivery drivers working with the Swift Delivery service. Drivers use it to
+        receive deliveries, get directions to customers, and update the status of each delivery. The Swift Delivery
+        team that operates the app is responsible for the data described in this policy.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">2</span>Data we collect</h2>
+      <ul>
+        <li><span class="kv">Account data:</span> your name, phone number, sign-in details, and any other registration details you are asked for, such as vehicle information. Passwords are stored hashed on the server and cannot be read by anyone.</li>
+        <li><span class="kv">Location:</span> your precise (GPS) and approximate location. We collect it while you use the app, and tracking continues during an active delivery or shift even when the app is in the background or the screen is locked, because dispatch needs to follow deliveries and guide you to the customer.</li>
+        <li><span class="kv">Delivery data:</span> the orders assigned to you, customer addresses, customer phone numbers when you need to contact them, and the status and time of each delivery.</li>
+        <li><span class="kv">Earnings data:</span> records of your deliveries, earnings, settlements and payments.</li>
+        <li><span class="kv">Device and technical data:</span> device model and operating system, app version, IP address, the Firebase installation ID and notification token needed to send order notifications, and crash and error logs.</li>
+      </ul>
+      <p>
+        The app does not request access to your contacts, camera, microphone or photos, and does not collect them.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">3</span>How we use your data</h2>
+      <ul>
+        <li>To run the app and provide the delivery service to you.</li>
+        <li>To assign and track deliveries and guide you to the customer's location.</li>
+        <li>To send order notifications and important updates.</li>
+        <li>To calculate and show your earnings and settlements.</li>
+        <li>To provide support and resolve problems.</li>
+        <li>To keep the service secure and prevent misuse and fraud.</li>
+        <li>To meet legal and regulatory requirements.</li>
+      </ul>
+      <p>We do not use your data for advertising and we do not sell it.</p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">4</span>Sharing your data</h2>
+      <ul>
+        <li><span class="kv">With Swift Delivery dispatch:</span> your account data, location and delivery status, to manage work and assign orders.</li>
+        <li><span class="kv">With the customer:</span> your name, phone number and location during an active delivery only, so they can receive their order.</li>
+        <li><span class="kv">With technical service providers:</span> Google services (Firebase for notifications and infrastructure, and Google Maps for navigation) only to operate the app, under their own terms and policies.</li>
+        <li><span class="kv">With authorities:</span> where we are legally required, in response to a valid official request, or to protect our rights and users' safety.</li>
+      </ul>
+      <p>We do not sell your personal data or share it with anyone for marketing.</p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">5</span>How long we keep it</h2>
+      <p>
+        We keep your data while your account is active or as long as needed to provide the service. Delivery and
+        payment records are kept for the period required by law or for accounting purposes, then deleted or
+        de-identified.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">6</span>Security</h2>
+      <p>
+        We use encrypted connections (HTTPS/TLS) to transfer data, store passwords hashed, and limit access to data
+        to people who need it for their work. No system can be guaranteed to be completely secure.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">7</span>Your rights</h2>
+      <p>You can ask at any time to:</p>
+      <ul>
+        <li>Know what data we hold about you and get a copy of it.</li>
+        <li>Correct any inaccurate data.</li>
+        <li>Delete your account and personal data.</li>
+        <li>Stop location tracking by closing the app or signing out, noting that this may prevent you from receiving deliveries.</li>
+      </ul>
+      <p>
+        To make any of these requests, contact us using the details below. We normally respond within 30 days. We may
+        keep some records where the law requires it.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">8</span>Children</h2>
+      <p>
+        The app is for drivers working with the service and is not directed at children, and we do not knowingly
+        collect their data. If we learn we have, we will delete it.
+      </p>
+    </section>
+
+    <section class="block">
+      <h2><span class="num">9</span>Changes to this policy</h2>
+      <p>
+        We may update this policy from time to time. The new version is published on this page with its update date,
+        and we tell you about material changes inside the app.
+      </p>
+    </section>
+
+    <section class="block contact">
+      <h2><span class="num">10</span>Contact us</h2>
+      <p>For any privacy question, or to request access to your data or deletion of your account:</p>
+      <p class="big"><a href="https://wa.me/201117964285">+20 111 796 4285</a> <span style="font-weight:400;font-size:14px;color:var(--muted)">(WhatsApp)</span></p>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px">
+        You can also open an issue on the app's repository:
+        <a href="https://github.com/5j7vzr2p9h-droid/SwiftDelivery/issues">github.com/5j7vzr2p9h-droid/SwiftDelivery/issues</a>
+      </p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span id="foot-ar">Swift Delivery · تطبيق السائقين · هذه الصفحة هي سياسة الخصوصية الرسمية للتطبيق.</span>
+  <span id="foot-en" hidden>Swift Delivery · Driver app · This page is the official privacy policy for the app.</span>
+</footer>
+
+<script>
+  function setLang(lang){
+    var ar = lang === 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.getElementById('doc-ar').hidden = !ar;
+    document.getElementById('doc-en').hidden = ar;
+    document.getElementById('sub-ar').hidden = !ar;
+    document.getElementById('sub-en').hidden = ar;
+    document.getElementById('foot-ar').hidden = !ar;
+    document.getElementById('foot-en').hidden = ar;
+    document.getElementById('btn-ar').setAttribute('aria-pressed', ar ? 'true' : 'false');
+    document.getElementById('btn-en').setAttribute('aria-pressed', ar ? 'false' : 'true');
+    document.title = ar ? 'سياسة الخصوصية | Swift Delivery' : 'Privacy Policy | Swift Delivery';
+    if (history.replaceState) {
+      history.replaceState(null, '', ar ? location.pathname : location.pathname + '?lang=en');
+    }
+  }
+  if (location.search.indexOf('lang=en') !== -1) { setLang('en'); }
+</script>
+</body>
+</html>
