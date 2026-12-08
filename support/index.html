@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدعم | Swift Delivery</title>
+<meta name="description" content="Support for the Swift Delivery driver app (com.swiftdelivery.driver): how to contact us and answers to common problems / الدعم في تطبيق Swift Delivery للطيارين: طريقة التواصل وأجوبة للمشاكل الشائعة">
+<style>
+  :root{
+    --brand:#FFC20E;
+    --ink:#1B1B1F;
+    --muted:#5b5b63;
+    --line:#e6e6ea;
+    --bg:#ffffff;
+    --soft:#fafafa;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Naskh Arabic","Segoe UI Arabic",Arial,sans-serif;
+    line-height:1.75;
+    font-size:16px;
+  }
+  .topbar{height:6px;background:var(--brand)}
+  header.site{
+    max-width:820px;margin:0 auto;padding:28px 20px 8px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:44px;height:44px;border-radius:12px;background:var(--brand);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:var(--ink);font-size:20px;letter-spacing:-.5px;
+  }
+  .brand-name{font-weight:800;font-size:18px;letter-spacing:.2px}
+  .brand-sub{font-size:13px;color:var(--muted);margin-top:-4px}
+  .switch{display:flex;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .switch button{
+    border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;
+    padding:6px 14px;border-radius:999px;cursor:pointer;
+  }
+  .switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  main{max-width:820px;margin:0 auto;padding:12px 20px 64px}
+  h1{font-size:28px;line-height:1.35;margin:18px 0 6px;letter-spacing:-.3px}
+  .updated{color:var(--muted);font-size:13.5px;margin:0 0 26px}
+  .lead{font-size:16.5px;margin:0 0 26px}
+  section.block{
+    border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 14px;background:#fff;
+  }
+  section.block h2{font-size:17px;margin:0 0 8px;letter-spacing:-.2px}
+  section.block h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:24px;height:24px;border-radius:8px;background:var(--brand);
+    font-size:13px;font-weight:800;margin-inline-end:8px;vertical-align:1px;
+  }
+  section.block p{margin:0 0 10px}
+  section.block p:last-child{margin-bottom:0}
+  ul{margin:6px 0 10px;padding-inline-start:20px}
+  li{margin:0 0 6px}
+  .kv{font-weight:700}
+  a{color:#0b57d0;text-decoration:none;border-bottom:1px solid rgba(11,87,208,.25)}
+  a:hover{border-bottom-color:#0b57d0}
+  p.mail{
+    margin:4px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);
+  }
+  p.mail a{font-weight:800;font-size:17px;border-bottom:0}
+  footer{max-width:820px;margin:0 auto;padding:0 20px 48px;color:var(--muted);font-size:12.5px}
+  footer .pkg{direction:ltr;unicode-bidi:embed}
+  [hidden]{display:none !important}
+  @media (max-width:520px){
+    h1{font-size:23px}
+    section.block{padding:16px}
+  }
+  ol{margin:6px 0 10px;padding-inline-start:22px}
+  .crumb{font-size:14px;margin:0 0 4px}
+  section.block h3{font-size:15.5px;margin:16px 0 4px;letter-spacing:-.1px}
+  section.block h3:first-of-type{margin-top:4px}
+  .nav{font-size:14px;margin:0 0 4px}
+  .nav a{margin-inline-end:10px}
+  .facts{margin:6px 0 0;padding:0;list-style:none}
+  .facts li{margin:0 0 6px}
+  .facts .k{font-weight:700;margin-inline-end:6px}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<header class="site">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="brand-name">Swift Delivery</div>
+      <div class="brand-sub" id="sub-ar">تطبيق الطيارين · الدعم</div>
+      <div class="brand-sub" id="sub-en" hidden>Driver app · Support</div>
+    </div>
+  </div>
+  <div class="switch" role="group" aria-label="Language">
+    <button type="button" id="btn-ar" aria-pressed="true" onclick="setLang('ar')">العربية</button>
+    <button type="button" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<main>
+<div id="doc-ar">
+  <p class="nav"><a href="../">سياسة الخصوصية</a><a href="../delete-account/">حذف الحساب</a></p>
+  <h1>الدعم</h1>
+  <p class="updated">آخر تحديث: 8 ديسمبر 2026</p>
+  <p class="lead">هذه صفحة الدعم الرسمية لتطبيق Swift Delivery للطيارين (com.swiftdelivery.driver). فيها طريقة التواصل معنا، وأجوبة لأكتر المشاكل اللي بتقابل الطيارين في التطبيق.</p>
+
+  <section class="block">
+    <h2><span class="num">1</span>تواصل معنا</h2>
+    <p>لأي مشكلة في التطبيق أو سؤال عن حسابك، راسلنا على البريد الإلكتروني:</p>
+    <p class="mail"><a href="mailto:info@g-empire.net" dir="ltr">info@g-empire.net</a></p>
+    <p>نرد على معظم الرسائل خلال يوم عمل واحد. واكتب في الرسالة:</p>
+    <ul>
+      <li>اسم المستخدم ورقم الهاتف المسجل في حسابك.</li>
+      <li>نوع الجهاز وإصدار النظام وإصدار التطبيق.</li>
+      <li>وصف المشكلة ووقت حدوثها، وصورة للشاشة إن كانت المشكلة في شاشة معينة.</li>
+    </ul>
+    <p>من فضلك لا ترسل كلمة المرور في أي رسالة، فإدارة فرعك وحدها هي التي تغيّرها.</p>
+    <p>ولو المشكلة في طلب أو حساب أو تسوية، فإدارة فرعك هي التي تدير حسابك وطلباتك، والتواصل معها في نفس الوقت يوفّر وقتاً.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="num">2</span>أسئلة شائعة</h2>
+
+    <h3>مش قادر أسجل الدخول أو نسيت كلمة المرور</h3>
+    <p>حسابك تُنشئه إدارة فرعك، وكلمة المرور تُغيَّر من عندها. اطلب منها إعادة تعيين كلمة المرور، وبعدها سجّل الدخول باسم المستخدم وكلمة المرور الجديدة. ولو ظهرت رسالة أن الحساب موقوف، فإدارة الفرع هي التي توقفه وتعيد تفعيله.</p>
+
+    <h3>مش شايف الطلبات الجديدة</h3>
+    <p>التطبيق يحدّث قائمة الطلبات دورياً. تأكد أنك مسجل الدخول وأن الإنترنت يعمل، واسحب القائمة لتحديثها. ولو لسه مفيش طلبات، اسأل إدارة الفرع إن كانت هناك طلبات مسندة إليك من الأصل.</p>
+
+    <h3>الإشعارات مش بتوصل</h3>
+    <p>فعّل الإشعارات للتطبيق من إعدادات جهازك، وتأكد أن وضع عدم الإزعاج غير مفعّل. ولو الإشعارات كانت شغالة ووقفت، سجّل الخروج ثم الدخول من جديد ليتجدد رمز الإشعارات على جهازك.</p>
+
+    <h3>الموقع مش بيتحدّث أو الخريطة واقفة</h3>
+    <p>التطبيق يحتاج إذن الموقع على «دائماً» أو «Always»، وتشغيل خدمة الموقع (GPS) في الجهاز. وعلى أندرويد أوقف تحسين البطارية لهذا التطبيق حتى لا يوقفه النظام في الخلفية. ولو إذن الموقع مقفول من إعدادات الجهاز فلن يستطيع التطبيق متابعة توصيلاتك أو عرض الطريق.</p>
+
+    <h3>مش عارف أسلم الطلب أو الطلب واقف</h3>
+    <p>لو العميل مش موجود أو العنوان غير صحيح، استخدم خيار عدم التسليم واكتب السبب والملاحظة، ثم كلّم إدارة الفرع لحل الطلب.</p>
+
+    <h3>المبلغ المحصّل أو كشف الحساب مش مظبوط</h3>
+    <p>راسلنا باسم المستخدم ورقم الطلب وتاريخه، وسنراجع التسوية مع إدارة فرعك ونرد عليك.</p>
+
+    <h3>عايز أحذف حسابي</h3>
+    <p>كل خطوات حذف الحساب والبيانات التي نحذفها والتي نحتفظ بها موجودة في <a href="../delete-account/">صفحة حذف الحساب</a>.</p>
+
+    <h3>إزاي أعرف إصدار التطبيق</h3>
+    <p>من شاشة «حول» أو «الإعدادات» داخل التطبيق يظهر رقم الإصدار. اذكره في رسالتك حتى نعرف مكان المشكلة أسرع.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="num">3</span>معلومات التطبيق</h2>
+    <ul class="facts">
+      <li><span class="k">اسم التطبيق:</span>Swift Delivery</li>
+      <li><span class="k">معرّف الحزمة (أندرويد):</span><span dir="ltr">com.swiftdelivery.driver</span></li>
+      <li><span class="k">الجهة المطوّرة:</span>فريق Swift Delivery</li>
+      <li><span class="k">البريد الإلكتروني:</span><a href="mailto:info@g-empire.net" dir="ltr">info@g-empire.net</a></li>
+      <li><span class="k">سياسة الخصوصية:</span><a href="../">صفحة سياسة الخصوصية</a></li>
+      <li><span class="k">حذف الحساب:</span><a href="../delete-account/">صفحة حذف الحساب</a></li>
+    </ul>
+  </section>
+</div>
+<div id="doc-en" hidden>
+  <p class="nav"><a href="../">Privacy Policy</a><a href="../delete-account/">Delete Account</a></p>
+  <h1>Support</h1>
+  <p class="updated">Last updated: December 8, 2026</p>
+  <p class="lead">This is the official support page for the Swift Delivery driver app (com.swiftdelivery.driver). It explains how to reach us and answers the problems riders hit most often in the app.</p>
+
+  <section class="block">
+    <h2><span class="num">1</span>Contact us</h2>
+    <p>For any problem with the app or question about your account, email us at:</p>
+    <p class="mail"><a href="mailto:info@g-empire.net" dir="ltr">info@g-empire.net</a></p>
+    <p>We answer most messages within one business day. Please include:</p>
+    <ul>
+      <li>Your username and the phone number registered on your account.</li>
+      <li>Your device model, OS version and app version.</li>
+      <li>What the problem is and when it happened, plus a screenshot if it shows on a screen.</li>
+    </ul>
+    <p>Please never send your password in any message; only your branch's management can change it.</p>
+    <p>If the problem is with an order, your account or a settlement, your branch's management runs your account and orders, so contacting them as well saves time.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="num">2</span>Common questions</h2>
+
+    <h3>I can't log in or I forgot my password</h3>
+    <p>Your account is created by your branch's management, and the password is changed there. Ask them to reset it, then log in with your username and the new password. If the app says your account is suspended, the branch's management is the one that suspends and reactivates it.</p>
+
+    <h3>I don't see new orders</h3>
+    <p>The app refreshes the order list regularly. Make sure you're logged in and connected, and pull the list down to refresh it. If there are still no orders, ask your branch's management whether any orders are assigned to you at all.</p>
+
+    <h3>Notifications don't arrive</h3>
+    <p>Allow notifications for the app in your device settings, and check that Do Not Disturb is off. If notifications worked and then stopped, log out and log in again so the push token on your device is renewed.</p>
+
+    <h3>The location doesn't update or the map is stuck</h3>
+    <p>The app needs the location permission set to "Always" and the device's location service (GPS) on. On Android, turn off battery optimization for this app so the system doesn't stop it in the background. If the location permission is off in your device settings, the app can't follow your deliveries or show the route.</p>
+
+    <h3>I can't complete a delivery or an order is stuck</h3>
+    <p>If the customer isn't there or the address is wrong, use the not-delivered option and write the reason and a note, then contact your branch's management to settle the order.</p>
+
+    <h3>The amount I collected or my statement is wrong</h3>
+    <p>Email us your username, the order number and its date. We'll review the settlement with your branch's management and get back to you.</p>
+
+    <h3>I want to delete my account</h3>
+    <p>The steps, the data we delete and the data we keep are all on the <a href="../delete-account/">delete account page</a>.</p>
+
+    <h3>How do I find the app version</h3>
+    <p>The version number shows on the "About" or "Settings" screen inside the app. Include it in your message so we can find the problem faster.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="num">3</span>App information</h2>
+    <ul class="facts">
+      <li><span class="k">App name:</span>Swift Delivery</li>
+      <li><span class="k">Package name (Android):</span><span dir="ltr">com.swiftdelivery.driver</span></li>
+      <li><span class="k">Developer:</span>Swift Delivery team</li>
+      <li><span class="k">Email:</span><a href="mailto:info@g-empire.net" dir="ltr">info@g-empire.net</a></li>
+      <li><span class="k">Privacy policy:</span><a href="../">Privacy policy page</a></li>
+      <li><span class="k">Account deletion:</span><a href="../delete-account/">Delete account page</a></li>
+    </ul>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div>Swift Delivery · <span class="pkg">com.swiftdelivery.driver</span></div>
+  <div id="foot-ar">لأسئلة الخصوصية والحذف: <a href="../">سياسة الخصوصية</a> · <a href="../delete-account/">حذف الحساب</a></div>
+  <div id="foot-en" hidden>For privacy and deletion: <a href="../">Privacy policy</a> · <a href="../delete-account/">Delete account</a></div>
+</footer>
+
+<script>
+  function setLang(lang){
+    var ar = lang !== 'en';
+    document.getElementById('doc-ar').hidden = !ar;
+    document.getElementById('doc-en').hidden = ar;
+    document.getElementById('sub-ar').hidden = !ar;
+    document.getElementById('sub-en').hidden = ar;
+    document.getElementById('btn-ar').setAttribute('aria-pressed', ar ? 'true' : 'false');
+    document.getElementById('btn-en').setAttribute('aria-pressed', ar ? 'false' : 'true');
+    document.getElementById('foot-ar').hidden = !ar;
+    document.getElementById('foot-en').hidden = ar;
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.title = ar ? "الدعم | Swift Delivery" : "Support | Swift Delivery";
+    try{
+      var url = new URL(window.location.href);
+      if(ar){ url.searchParams.delete('lang'); } else { url.searchParams.set('lang', 'en'); }
+      window.history.replaceState(null, '', url.pathname + (url.search ? url.search : '') + url.hash);
+    }catch(e){}
+  }
+  (function(){
+    var lang = 'ar';
+    try{ lang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ar'; }catch(e){}
+    setLang(lang);
+  })();
+</script>
+</body>
+</html>
