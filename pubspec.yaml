@@ -2,7 +2,7 @@ name: white_label_delivery
 description: "White label riders app for delivering orders."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.0+5i
 
 environment:
   sdk: ^3.13.5
