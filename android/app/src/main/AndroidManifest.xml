@@ -22,6 +22,14 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="driver_orders"/>
+        <!-- The small icon of a push that names none: a white silhouette, since Android draws it from its alpha alone
+             and the launcher icon would show as a plain circle. The colour tints it in the notification's header. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_notification"/>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_color"/>
         <!-- FCM's register() and onRegistered, which give the device's Firebase Installation ID (FID) the server
              sends to, are disabled without it: register() throws "API disabled" and the server is never told. -->
         <meta-data

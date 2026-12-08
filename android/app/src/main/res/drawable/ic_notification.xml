@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The status bar and notification icon: the bolt of assets/icon/app_icon_foreground.svg as a white silhouette.
+     Android draws a notification's small icon from its alpha alone, so the full colour launcher icon, whose
+     background is opaque, would show as a plain circle. Same paths as the SVG, centred in a 150 square with the
+     padding Material asks for. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="150"
+    android:viewportHeight="150">
+    <group
+        android:translateX="25"
+        android:translateY="10">
+        <!-- upper blade -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="10"
+            android:strokeLineJoin="round"
+            android:pathData="M60,7 L67,12 L50,70 L19,64.5 Z" />
+        <!-- lower blade -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="10"
+            android:strokeLineJoin="round"
+            android:pathData="M40,123 L33,118 L50,60 L81,65.5 Z" />
+        <!-- middle band -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="3"
+            android:strokeLineJoin="round"
+            android:pathData="M9,66.6 C28,52 72,52 91,63.4 C72,78 28,78 9,66.6 Z" />
+    </group>
+</vector>

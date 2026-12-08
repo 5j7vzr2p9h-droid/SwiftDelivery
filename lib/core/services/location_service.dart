@@ -134,6 +134,8 @@ final class LocationServiceImpl({
         notificationTitle: _notificationTitle,
         notificationText: _notificationText,
         notificationChannelName: _notificationTitle,
+        // The white silhouette of the bolt: the launcher icon, the default, shows as a plain circle.
+        notificationIcon: const AndroidResource(name: 'ic_notification'),
         enableWakeLock: true,
         setOngoing: true
       )
